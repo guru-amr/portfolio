@@ -1,0 +1,94 @@
+.landing {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 75% 45%, #e0f2fe, #f8fafc 67%);
+}
+
+.landing-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(0,1fr);
+  align-items: center;
+  align-content: start;
+  gap: clamp(24px,5vw,80px);
+  padding-block: clamp(10px,2vh,24px) clamp(28px,5vh,72px);
+}
+
+.landing-label {
+  color: black(--cyan);
+  font: 500 .72rem/1.55 var(--font-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.landing h1 {
+  font-size: clamp(2.55rem,5.5vw,5.25rem);
+  letter-spacing: -.075em;
+  line-height: .99;
+  overflow-wrap: anywhere;
+}
+
+.landing h1 span { color: black(--cyan); }
+.landing-title { margin-top: 18px; font: 500 clamp(1.15rem,2.3vw,1.9rem)/1.23 var(--font-display); }
+.landing-summary { max-width: 470px; margin-top: 15px; color: var(--muted); }
+.landing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.landing-lanyard {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 600px);
+}
+
+.landing-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: var(--cyan);
+  color: #ffffff;
+  font-size: .85rem;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+.landing-primary:hover { background: #000000; transform: translateY(-2px); }
+
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(248, 250, 252, 0.96) 8%, rgba(248, 250, 252, 0.86) 58%, rgba(248, 250, 252, 0.56)),
+    linear-gradient(0deg, #f8fafc 3%, transparent 55%),
+    url('/images/city.webp') center 55% / cover;
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing--revealed::before { animation: landing-establish 3.6s ease-out both; }
+  .landing--revealed .landing-copy { animation: landing-title-in .65s ease-out both; }
+}
+@keyframes landing-establish {
+  from { opacity: .25; background-position: center, center, center 46%; }
+  to { opacity: .55; background-position: center, center, center 55%; }
+}
+@keyframes landing-title-in {
+  from { opacity: .55; transform: translateY(12px); }
+}
+@media (max-width: 780px) {
+  .landing-layout { grid-template-columns: minmax(0,1fr); gap: 8px; padding-block: 16px 30px; }
+  .landing-lanyard { grid-row: 1; height: 390px; }
+  .landing h1 { font-size: clamp(2.55rem,8.8vw,4.5rem); }
+  .landing-label { margin-bottom: 10px; }
+  .landing-title { margin-top: 12px; }
+  .landing-summary { margin-top: 11px; }
+  .landing-actions { margin-top: 17px; }
+}

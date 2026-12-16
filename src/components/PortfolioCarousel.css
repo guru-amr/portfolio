@@ -1,0 +1,12 @@
+.portfolio-flex {
+  background: radial-gradient(ellipse at center, #e0f2fe, #f8fafc 72%);
+  text-align: center;
+}
+
+.portfolio-flex h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+
+.portfolio-flex-stage {
+  width: 100%;
+  position: relative;
+  height: clamp(400px, 48vw, 560px);
+}

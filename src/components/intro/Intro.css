@@ -1,0 +1,124 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.intro.is-leaving {
+  pointer-events: none;
+}
+
+.intro__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding-inline: 12px;
+  background: #8a7359 url('/images/intro-background.jpg') center / cover no-repeat;
+}
+
+/* Curtain that hands the intro over to the home page. It mirrors the
+   education section transition: a band draws across, opens into a full
+   cover with a destination title, then lifts away. Only transforms are
+   animated so the exit runs entirely on the compositor. */
+.intro__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.intro__curtain-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(2, 132, 199, 0.32), transparent 62%),
+    linear-gradient(145deg, #0b1220 0%, #101d33 55%, #0a1626 100%);
+  transform: scaleY(0.055);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.intro__curtain-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.2em 0.4em;
+}
+
+.intro__curtain-label {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #f8fafc;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.intro__curtain-label::after {
+  content: '';
+  display: block;
+  width: clamp(46px, 7vw, 96px);
+  height: 2px;
+  margin: clamp(16px, 2.4vw, 28px) auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+
+.intro__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  animation: intro-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro__flap.split-flap-text {
+  font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    transition: opacity 0.24s ease;
+  }
+
+  .intro.is-leaving {
+    opacity: 0;
+  }
+
+  .intro__stage {
+    animation: none;
+  }
+
+  .intro__curtain {
+    display: none;
+  }
+}

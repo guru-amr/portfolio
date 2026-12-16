@@ -1,0 +1,91 @@
+.circular-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+
+.circular-carousel__view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.circular-carousel__stage,
+.circular-carousel__camera,
+.circular-carousel__ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.circular-carousel__stage { visibility: hidden; }
+.circular-carousel[data-ready] .circular-carousel__stage { visibility: visible; }
+
+.circular-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.circular-carousel__tile {
+  position: absolute;
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+.circular-carousel[data-dragging],
+.circular-carousel[data-dragging] .circular-carousel__tile { cursor: grabbing; }
+
+.circular-carousel__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.circular-carousel__photo {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.circular-carousel__photo--leaving { animation: circular-photo-out 500ms both; }
+@keyframes circular-photo-out { to { opacity: 0; } }
+
+.circular-carousel__shade, .circular-carousel__inner {
+  position: absolute;
+  inset: 0;
+  background: var(--cc-fade);
+  opacity: var(--cc-depth, 0);
+  pointer-events: none;
+}
+
+.circular-carousel__inner { opacity: calc(1 - var(--cc-inner, .4)); }
+
+.circular-carousel__caption {
+  position: absolute;
+  inset: auto 0 16px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.circular-carousel__title { display: grid; font-weight: 700; }
+.circular-carousel__subtitle { color: var(--muted); font-size: .85rem; font-weight: 400; }
+
+.circular-carousel__count, .circular-carousel__digits { display: inline-flex; }
+.circular-carousel__count { gap: .3em; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.circular-carousel__digit { height: 1em; overflow: hidden; line-height: 1; }
+.circular-carousel__reel { display: grid; transition: transform 300ms ease; }
+.circular-carousel__reel span { height: 1em; }
+.circular-carousel__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-carousel__reel { transition: none; }
+}

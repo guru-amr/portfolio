@@ -1,0 +1,2 @@
+import Button from '../components/Button'
+export default function NotFound(){return <section className="wrap route-message"><p className="eyebrow">404</p><h1>Page not found</h1><Button to="/#home">Back to home</Button></section>}
