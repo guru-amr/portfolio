@@ -1,22 +1,29 @@
-import {Link} from 'react-router-dom'
-import {profile} from '../data/profile'
-import SectionHeading from '../components/SectionHeading'
+import {experience} from '../data/experience'
+import SectionHeading, {Reveal} from '../components/SectionHeading'
 
 export default function Experience() {
   return (
     <section id="experience" className="section wrap">
-      <SectionHeading title="Experience" description="Academic projects, independent development, and hackathon collaboration."/>
+      <SectionHeading title="Experience" description="Software development internship and industry experience."/>
       <div className="experience-grid">
-        <article className="panel experience-card">
-          <h3>Backend and full-stack development</h3>
-          <p>Built a college printing system with Spring Boot and React. I’m also developing an API change tracker that stores OpenAPI version snapshots in PostgreSQL.</p>
-          <Link to="/#portfolio-flex-title">Explore the projects</Link>
-        </article>
-        <article className="panel experience-card">
-          <h3>{profile.award.name}</h3>
-          <p>{profile.award.description}</p>
-          <Link to="/#portfolio-flex-title">View achievements</Link>
-        </article>
+        {experience.map((item) => (
+          <Reveal key={`${item.company}-${item.role}`}>
+            <article className="panel experience-card">
+              <div className="experience-header">
+                <div>
+                  <p className="experience-company">{item.company}, {item.location}</p>
+                  <h3>{item.role}</h3>
+                </div>
+                <span className="status">{item.period}</span>
+              </div>
+              <ul className="feature-list">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   )

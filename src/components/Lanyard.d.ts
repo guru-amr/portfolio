@@ -21,6 +21,7 @@ declare const Lanyard: ComponentType<{
   breeze?: number
   interactive?: boolean
   intro?: boolean
+  paused?: boolean
   className?: string
   style?: CSSProperties
 }>

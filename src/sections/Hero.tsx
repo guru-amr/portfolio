@@ -7,7 +7,7 @@ import './Hero.css'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
 
-export default function Hero({revealed=true}:{revealed?:boolean}){
+export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boolean;showLanyard?:boolean}){
   return <section id="home" className={revealed?'landing landing--revealed':'landing'}>
     <div className="wrap landing-layout">
       <div className="landing-copy">
@@ -21,7 +21,7 @@ export default function Hero({revealed=true}:{revealed?:boolean}){
         </div>
       </div>
       <div className="landing-lanyard">
-        {revealed&&<Suspense fallback={null}>
+        <Suspense fallback={null}>
           <Lanyard
             frontImage="/images/lanyard-card.jpg"
             imageFit="cover"
@@ -41,8 +41,9 @@ export default function Hero({revealed=true}:{revealed?:boolean}){
             breeze={0.5}
             interactive
             intro
+            paused={!showLanyard}
           />
-        </Suspense>}
+        </Suspense>
       </div>
     </div>
   </section>

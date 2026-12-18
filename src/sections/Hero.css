@@ -73,15 +73,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .landing--revealed::before { animation: landing-establish 3.6s ease-out both; }
-  .landing--revealed .landing-copy { animation: landing-title-in .65s ease-out both; }
+  .landing:not(.landing--revealed) .landing-copy { opacity: 0; transform: translateY(14px); }
+  .landing--revealed::before { animation: landing-establish 1.4s ease-out both; }
+  .landing--revealed .landing-copy { animation: landing-title-in .85s cubic-bezier(.22,1,.36,1) both; }
 }
 @keyframes landing-establish {
-  from { opacity: .25; background-position: center, center, center 46%; }
-  to { opacity: .55; background-position: center, center, center 55%; }
+  from { opacity: .25; }
+  to { opacity: .55; }
 }
 @keyframes landing-title-in {
-  from { opacity: .55; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
 }
 @media (max-width: 780px) {
   .landing-layout { grid-template-columns: minmax(0,1fr); gap: 8px; padding-block: 16px 30px; }
