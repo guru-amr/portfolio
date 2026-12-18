@@ -12,6 +12,7 @@ export default function App(){
   const {pathname,hash}=useLocation()
   const [introVisible,setIntroVisible]=useState(()=>window.location.pathname==='/')
   const [revealed,setRevealed]=useState(()=>window.location.pathname!=='/')
+  const [lanyardStarted,setLanyardStarted]=useState(()=>window.location.pathname!=='/')
 
   useEffect(()=>{
     if(hash){
@@ -40,17 +41,18 @@ export default function App(){
   const finishIntro=()=>{
     setIntroVisible(false)
     setRevealed(true)
+    setLanyardStarted(true)
   }
 
   return <>
-    {introVisible&&<Intro onExitStart={()=>setRevealed(true)} onDone={finishIntro}/>}
+    {introVisible&&<Intro onMidStart={()=>setLanyardStarted(true)} onExitStart={()=>setRevealed(true)} onDone={finishIntro}/>}
     <div className="site-shell" inert={introVisible}>
       <a className="skip" href="#main">Skip to content</a>
       <ScrollProgress/>
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<p className="wrap route-message" role="status">Loading case study…</p>}>
           <Routes>
-            <Route path="/" element={<Home revealed={revealed}/>}/>
+            <Route path="/" element={<Home revealed={revealed} showLanyard={lanyardStarted}/>}/>
             <Route path="/projects/:slug" element={<Details/>}/>
             <Route path="*" element={<NotFound/>}/>
           </Routes>

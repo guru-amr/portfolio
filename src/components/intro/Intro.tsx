@@ -1,69 +1,131 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import SplitFlapText from './SplitFlapText'
 import './Intro.css'
 
-const WORDS = ['HELLO EVERYONE', 'LETS START']
-const RUN_MS = 8800
-const REDUCED_RUN_MS = 3000
-const REDUCED_EXIT_MS = 240
-const ROLL_FLIPS = 24
+const WORDS = [
+  'Hello',
+  'வணக்கம்',
+  'Bonjour',
+  'Hola',
+  'Ciao',
+  'नमस्ते',
+  'Olá',
+  'やあ',
+  '你好',
+  '안녕하세요',
+  'నమస్కారం',
+  'നമസ്കാരം',
+  'ನಮಸ್ಕಾರ',
+  'নমস্কার',
+  'Hallå',
+  'Guten tag',
+  'مرحبا',
+  'Привет',
+  'Merhaba',
+  'Γεια σου',
+  'Cześć',
+  'Ahoj',
+  'สวัสดี',
+  'Xin chào',
+  'Halo',
+  'שלום',
+  'Jambo',
+  'Hello',
+]
 
-// Curtain timing (seconds). The band draws out, opens into a full cover, holds
-// just long enough for the home page to mount behind it, then lifts away.
-const DRAW_AT = 0
-const DRAW_S = 0.55
-const COVER_AT = 0.42
-const LABEL_IN_AT = 0.18
-const LABEL_OUT_AT = 0.92
-const LIFT_AT = 1.0
-const LIFT_S = 0.6
+const FIRST_WORD_MS = 260
+const STEP_MS = 165
+const LAST_HOLD_MS = 280
+const WORD_IN_MS = 140
+const WORD_OUT_MS = 115
+const REDUCED_HOLD_MS = 550
+const REDUCED_EXIT_MS = 240
+const EXIT_DURATION_S = 1.1
+const EXIT_REVEAL_DELAY_S = 0.35
+const MID_INDEX = Math.floor(WORDS.length / 2)
+const TOTAL_CYCLE_MS = FIRST_WORD_MS + Math.max(0, WORDS.length - 2) * STEP_MS + LAST_HOLD_MS
+
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+}
 
 type IntroProps = {
   onDone: () => void
+  onMidStart?: () => void
   onExitStart?: () => void
 }
 
-export default function Intro({ onDone, onExitStart }: IntroProps) {
-  const [leaving, setLeaving] = useState(false)
-  const sheetRef = useRef<HTMLDivElement | null>(null)
-  const curtainRef = useRef<HTMLDivElement | null>(null)
-  const curtainBgRef = useRef<HTMLDivElement | null>(null)
-  const labelRef = useRef<HTMLSpanElement | null>(null)
-  const finishedRef = useRef(false)
-  const completedRef = useRef(false)
-  const revealedRef = useRef(false)
-  const sheetHiddenRef = useRef(false)
+export default function Intro({ onDone, onMidStart, onExitStart }: IntroProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const wordRef = useRef<HTMLParagraphElement | null>(null)
+  const slotARef = useRef<HTMLSpanElement | null>(null)
+  const slotBRef = useRef<HTMLSpanElement | null>(null)
+  const activeSlotRef = useRef<0 | 1>(0)
+  const slotAnimsRef = useRef<[Animation | undefined, Animation | undefined]>([undefined, undefined])
+  const curveRef = useRef<SVGSVGElement | null>(null)
   const timelineRef = useRef<gsap.core.Timeline | null>(null)
-  const endTimerRef = useRef<number | undefined>(undefined)
+  const rafRef = useRef<number | undefined>(undefined)
+  const exitTimerRef = useRef<number | undefined>(undefined)
   const revealTimerRef = useRef<number | undefined>(undefined)
-  const sheetTimerRef = useRef<number | undefined>(undefined)
   const doneTimerRef = useRef<number | undefined>(undefined)
-  const reducedRef = useRef(false)
+  const exitedRef = useRef(false)
+  const midStartedRef = useRef(false)
+  const revealedRef = useRef(false)
+  const completedRef = useRef(false)
+
   const onDoneRef = useRef(onDone)
+  const onMidStartRef = useRef(onMidStart)
   const onExitStartRef = useRef(onExitStart)
   onDoneRef.current = onDone
+  onMidStartRef.current = onMidStart
   onExitStartRef.current = onExitStart
 
-  // Unmount exactly once, no matter which path gets here first (timeline,
-  // wall-clock fail-safe, or the reduced-motion branch).
-  const complete = useCallback(() => {
-    if (completedRef.current) return
-    completedRef.current = true
-    if (revealTimerRef.current) window.clearTimeout(revealTimerRef.current)
-    if (sheetTimerRef.current) window.clearTimeout(sheetTimerRef.current)
-    if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current)
-    if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
-    revealTimerRef.current = undefined
-    sheetTimerRef.current = undefined
-    doneTimerRef.current = undefined
-    endTimerRef.current = undefined
-    onDoneRef.current()
+  const showWord = useCallback((word: string) => {
+    const slots = [slotARef.current, slotBRef.current]
+    const outIdx = activeSlotRef.current
+    const inIdx: 0 | 1 = outIdx === 0 ? 1 : 0
+    const outgoing = slots[outIdx]
+    const incoming = slots[inIdx]
+    if (!outgoing || !incoming) return
+
+    slotAnimsRef.current[outIdx]?.cancel()
+    slotAnimsRef.current[inIdx]?.cancel()
+
+    outgoing.classList.remove('is-active')
+    outgoing.setAttribute('aria-hidden', 'true')
+
+    incoming.textContent = word
+    incoming.classList.add('is-active')
+    incoming.removeAttribute('aria-hidden')
+
+    if (typeof incoming.animate === 'function') {
+      slotAnimsRef.current[outIdx] = outgoing.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          { opacity: 0, transform: 'translate3d(0, -5px, 0)' },
+        ],
+        { duration: WORD_OUT_MS, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+      )
+      slotAnimsRef.current[inIdx] = incoming.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 5px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ],
+        { duration: WORD_IN_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      )
+    }
+
+    activeSlotRef.current = inIdx
   }, [])
 
-  // Mount the home page (and its Lanyard) while the curtain fully covers the
-  // viewport, so the heavy WebGL setup is never visible as a stall.
-  const revealHome = useCallback(() => {
+  const triggerMidStart = useCallback(() => {
+    if (midStartedRef.current) return
+    midStartedRef.current = true
+    onMidStartRef.current?.()
+  }, [])
+
+  const triggerReveal = useCallback(() => {
+    triggerMidStart()
     if (revealedRef.current) return
     revealedRef.current = true
     if (revealTimerRef.current) {
@@ -71,47 +133,42 @@ export default function Intro({ onDone, onExitStart }: IntroProps) {
       revealTimerRef.current = undefined
     }
     onExitStartRef.current?.()
-  }, [])
+  }, [triggerMidStart])
 
-  // Only drop the intro sheet once the curtain is fully opaque; hiding it
-  // earlier would flash the home page along the top and bottom edges.
-  const hideSheet = useCallback(() => {
-    if (sheetHiddenRef.current) return
-    sheetHiddenRef.current = true
-    if (sheetTimerRef.current) {
-      window.clearTimeout(sheetTimerRef.current)
-      sheetTimerRef.current = undefined
+  const complete = useCallback(() => {
+    if (completedRef.current) return
+    completedRef.current = true
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current)
+    if (revealTimerRef.current) window.clearTimeout(revealTimerRef.current)
+    if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current)
+    rafRef.current = undefined
+    exitTimerRef.current = undefined
+    revealTimerRef.current = undefined
+    doneTimerRef.current = undefined
+    triggerReveal()
+    onDoneRef.current()
+  }, [triggerReveal])
+
+  const startExit = useCallback(() => {
+    if (exitedRef.current) return
+    exitedRef.current = true
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = undefined
     }
-    const sheet = sheetRef.current
-    if (sheet) sheet.style.visibility = 'hidden'
-  }, [])
+    rootRef.current?.classList.add('is-leaving')
 
-  /**
-   * Hand the intro over to the home page with the education section's curtain
-   * transition: a thin band draws across the screen, opens into a full cover
-   * with a destination title, then lifts away to reveal the page underneath.
-   * Only transforms are animated here so the whole exit stays on the
-   * compositor and never hitches.
-   */
-  const finish = useCallback(() => {
-    if (finishedRef.current) return
-    finishedRef.current = true
-    setLeaving(true)
-
-    const curtain = curtainRef.current
-    const bg = curtainBgRef.current
-    const label = labelRef.current
-
-    if (reducedRef.current) {
-      revealHome()
-      hideSheet()
-      endTimerRef.current = window.setTimeout(complete, REDUCED_EXIT_MS)
+    if (prefersReducedMotion()) {
+      triggerReveal()
+      doneTimerRef.current = window.setTimeout(complete, REDUCED_EXIT_MS)
       return
     }
 
-    if (!curtain || !bg || !label) {
-      hideSheet()
-      revealHome()
+    const root = rootRef.current
+    const curve = curveRef.current
+    const word = wordRef.current
+    if (!root || !curve) {
       complete()
       return
     }
@@ -119,86 +176,102 @@ export default function Intro({ onDone, onExitStart }: IntroProps) {
     const tl = gsap.timeline({ onComplete: complete })
     timelineRef.current = tl
 
-    gsap.set(curtain, { display: 'block', yPercent: 0 })
-    gsap.set(bg, { scaleY: 0.055, transformOrigin: '50% 50%' })
-    gsap.set(label, { yPercent: 110, opacity: 0 })
+    tl.to(
+      root,
+      { yPercent: -100, force3D: true, duration: EXIT_DURATION_S, ease: 'power3.inOut' },
+      0
+    ).to(
+      curve,
+      { scaleY: 0, transformOrigin: '50% 0%', force3D: true, duration: EXIT_DURATION_S, ease: 'power3.inOut' },
+      0
+    ).call(triggerReveal, undefined, EXIT_REVEAL_DELAY_S)
 
-    tl.to(bg, { scaleY: 1, duration: DRAW_S, ease: 'expo.inOut' }, DRAW_AT)
-      .to(
-        label,
-        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
-        LABEL_IN_AT
-      )
-      .call(revealHome, undefined, COVER_AT)
-      .call(hideSheet, undefined, DRAW_AT + DRAW_S)
-      .to(
-        label,
-        { yPercent: -120, opacity: 0, duration: 0.3, ease: 'power2.in' },
-        LABEL_OUT_AT
-      )
-      .to(curtain, { yPercent: -100, duration: LIFT_S, ease: 'power3.inOut' }, LIFT_AT)
-      .set(curtain, { display: 'none' })
+    if (word) {
+      tl.to(word, { y: -28, opacity: 0, force3D: true, duration: 0.55, ease: 'power2.out' }, 0)
+    }
 
-    // Wall-clock fail-safes: a background tab clamps requestAnimationFrame, so
-    // never let the intro depend on the ticker to reveal or unmount.
-    revealTimerRef.current = window.setTimeout(revealHome, (COVER_AT + 0.35) * 1000)
-    sheetTimerRef.current = window.setTimeout(hideSheet, (DRAW_AT + DRAW_S + 0.12) * 1000)
-    doneTimerRef.current = window.setTimeout(complete, (LIFT_AT + LIFT_S) * 1000 + 2500)
-  }, [complete, hideSheet, revealHome])
+    // Wall-clock fail-safes in case a background tab throttles requestAnimationFrame.
+    revealTimerRef.current = window.setTimeout(triggerReveal, (EXIT_REVEAL_DELAY_S + 0.15) * 1000)
+    doneTimerRef.current = window.setTimeout(complete, EXIT_DURATION_S * 1000 + 600)
+  }, [complete, triggerReveal])
 
   useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-    reducedRef.current = reduced
-    const autoTimer = window.setTimeout(finish, reduced ? REDUCED_RUN_MS : RUN_MS)
+    if (prefersReducedMotion()) {
+      exitTimerRef.current = window.setTimeout(startExit, REDUCED_HOLD_MS)
+      return () => {
+        if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current)
+        if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current)
+      }
+    }
+
+    const slotAnims = slotAnimsRef.current
+    let currentIndex = 0
+    // Start timing on the first rendered frame so initial mount / chunk parse never eats into word 0.
+    let startTime = 0
+
+    const step = (now: number) => {
+      if (exitedRef.current) return
+      if (!startTime) startTime = now
+
+      const elapsed = now - startTime
+      const nextIndex =
+        elapsed < FIRST_WORD_MS
+          ? 0
+          : Math.min(WORDS.length - 1, 1 + Math.floor((elapsed - FIRST_WORD_MS) / STEP_MS))
+
+      if (nextIndex !== currentIndex) {
+        currentIndex = nextIndex
+        showWord(WORDS[nextIndex])
+        if (nextIndex >= MID_INDEX) triggerMidStart()
+      }
+
+      if (elapsed >= TOTAL_CYCLE_MS) {
+        startExit()
+        return
+      }
+
+      rafRef.current = requestAnimationFrame(step)
+    }
+
+    rafRef.current = requestAnimationFrame(step)
+    exitTimerRef.current = window.setTimeout(startExit, TOTAL_CYCLE_MS + 400)
 
     return () => {
-      window.clearTimeout(autoTimer)
-      if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current)
       if (revealTimerRef.current) window.clearTimeout(revealTimerRef.current)
-      if (sheetTimerRef.current) window.clearTimeout(sheetTimerRef.current)
       if (doneTimerRef.current) window.clearTimeout(doneTimerRef.current)
+      slotAnims[0]?.cancel()
+      slotAnims[1]?.cancel()
       timelineRef.current?.kill()
     }
-  }, [finish])
+  }, [showWord, startExit, triggerMidStart])
 
   return (
     <div
-      className={`intro${leaving ? ' is-leaving' : ''}`}
+      ref={rootRef}
+      className="intro"
       role="dialog"
       aria-modal="true"
       aria-label="Portfolio intro"
     >
-      <div ref={sheetRef} className="intro__sheet">
-        <div className="intro__stage">
-          <SplitFlapText
-            words={WORDS}
-            loop={false}
-            flipDuration={0.09}
-            stagger={0.045}
-            cycleDelay={1000}
-            flipsPerChar={ROLL_FLIPS}
-            padTo={14}
-            align="center"
-            tileStyle="paper"
-            tileColor="#efe2c4"
-            textColor="#2a1b10"
-            tileRadius={3}
-            gap="clamp(2px, 0.4vw, 5px)"
-            fontSize="clamp(9px, 4.1vw, 47px)"
-            className="intro__flap"
-            aria-live="polite"
-          />
-        </div>
-      </div>
+      <p ref={wordRef} className="intro__word" aria-live="polite">
+        <span className="intro__dot" aria-hidden="true" />
+        <span className="intro__text-wrap">
+          <span ref={slotARef} className="intro__text is-active">{WORDS[0]}</span>
+          <span ref={slotBRef} className="intro__text" aria-hidden="true" />
+        </span>
+      </p>
 
-      <div ref={curtainRef} className="intro__curtain" aria-hidden="true">
-        <div ref={curtainBgRef} className="intro__curtain-bg" />
-        <div className="intro__curtain-body">
-          <span ref={labelRef} className="intro__curtain-label">
-            Portfolio
-          </span>
-        </div>
-      </div>
+      <svg
+        ref={curveRef}
+        className="intro__curve"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path fill="#141517" d="M0 0 L100 0 Q50 200 0 0 Z" />
+      </svg>
     </div>
   )
 }

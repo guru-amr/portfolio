@@ -16,8 +16,23 @@
   gap: 15px;
 }
 .experience-card { padding: clamp(18px, 3vw, 30px); }
+.experience-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.experience-card .experience-company {
+  margin: 0 0 6px;
+  font: 500 .74rem/1.5 var(--font-mono);
+  letter-spacing: .08em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
 .experience-card h3 { font-size: 1.35rem; }
 .experience-card p { margin-block: 10px 14px; color: var(--muted); }
+.experience-card .feature-list { margin: 14px 0 0; }
 .experience-card a { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; }
 
 .work-chapter { background: linear-gradient(#f8fafc,#eff6ff); }

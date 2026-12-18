@@ -722,6 +722,7 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  paused = false,
   className = '',
   style
 }) => {
@@ -749,7 +750,8 @@ const Lanyard = ({
     elasticity,
     breeze,
     interactive,
-    intro
+    intro,
+    paused
   };
 
   useEffect(() => {
@@ -1148,7 +1150,7 @@ const Lanyard = ({
     };
 
     const start = () => {
-      if (raf || !visible || overlay || !alive) return;
+      if (raf || !visible || overlay || settingsRef.current.paused || !alive) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);

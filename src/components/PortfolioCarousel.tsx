@@ -45,14 +45,14 @@ const TRANSITIONS: Record<SectionId, SectionTransition> = {
   contact: 'iris',
 }
 
-const baseItems: ReadonlyArray<{ id: SectionId; src: string; title: string; subtitle?: string; showHeading?: boolean }> = [
-  { id: 'projects', src: '/images/carousel/projects.jpg', title: 'Projects', showHeading: false },
-  { id: 'education', src: '/images/carousel/education.jpg', title: 'Education', showHeading: false },
-  { id: 'skills', src: '/images/carousel/skills.jpeg', title: 'Skills', showHeading: false },
-  { id: 'experience', src: '/images/carousel/experience.webp', title: 'Experience', subtitle: 'Professional work' },
-  { id: 'achievements', src: '/images/carousel/achievements.webp', title: 'Achievements', subtitle: 'Awards and certifications' },
-  { id: 'contact', src: '/images/carousel/contact.webp', title: 'Contact', showHeading: false },
-  { id: 'about', src: '/images/carousel/guru.png', title: 'About', showHeading: false },
+const baseItems: ReadonlyArray<{ id: SectionId; src: string; title: string }> = [
+  { id: 'projects', src: '/images/carousel/projects.jpg', title: 'Projects' },
+  { id: 'education', src: '/images/carousel/education.jpg', title: 'Education' },
+  { id: 'skills', src: '/images/carousel/skills.jpeg', title: 'Skills' },
+  { id: 'experience', src: '/images/carousel/experience.webp', title: 'Experience' },
+  { id: 'achievements', src: '/images/carousel/achievements.webp', title: 'Achievements' },
+  { id: 'contact', src: '/images/carousel/contact.webp', title: 'Contact' },
+  { id: 'about', src: '/images/carousel/guru.png', title: 'About' },
 ]
 
 const items = baseItems.map(item => ({ ...item, alt: item.title }))
@@ -133,8 +133,7 @@ export default function PortfolioCarousel() {
           transition={TRANSITIONS[currentItem.id]}
           inkOrigin={selection?.origin}
           title={currentItem.title}
-          subtitle={currentItem.subtitle}
-          showHeading={currentItem.showHeading}
+          showHeading={false}
           onClosed={closeSection}
         >
           <CurrentSection />
