@@ -15,8 +15,8 @@
   --ink:#0f172a; --muted:#475569; --border:rgba(15,23,42,.12);
   --nav-height:72px;
 }
-html {scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 12px)}
-body {@apply bg-night font-sans antialiased; color:var(--ink); min-width:320px}
+html {font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 12px)}
+body {@apply bg-night font-sans antialiased; font-size:1rem; color:var(--ink); min-width:320px}
 a,button { -webkit-tap-highlight-color:transparent }
 button {cursor:pointer}
 :focus-visible {outline:2px solid var(--cyan);outline-offset:4px}
@@ -93,7 +93,7 @@ p {line-height:1.72}
 .portrait > .refine-frame {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .portrait img {width:100%;height:100%;object-fit:cover;object-position:35% 41%}
 .prose {color:var(--muted);display:grid;gap:13px}
-.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:25px}
+.stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:25px}
 .stats>div {background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:13px 10px;display:grid;align-content:start;gap:6px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
 .stats strong {font:700 clamp(1.35rem,2.8vw,2.15rem)/1 var(--font-display);color:var(--cyan);font-variant-numeric:tabular-nums}
 .stats small {color:var(--muted);font-size:.68rem;line-height:1.4}
@@ -148,7 +148,7 @@ p {line-height:1.72}
 .award-panel h3 {font-size:clamp(1.65rem,3.8vw,3rem);margin:9px 0}
 .award-panel p:not(.eyebrow) {color:var(--muted)}
 .award-panel .award-host {color:#b45309!important;margin-bottom:4px}
-.certifications {margin-top:clamp(45px,7vw,82px)}
+.certifications {margin-top:0}
 .certifications h2 {font-size:clamp(1.65rem,3vw,2.6rem)}
 .cert-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cert-card p,.timeline-card p,.github-panel p {color:var(--muted);font-size:.88rem}
@@ -210,7 +210,7 @@ p {line-height:1.72}
   .mobile-nav a {min-height:44px;padding:11px 10px;display:flex;align-items:center}
   .mobile-nav .button {justify-self:start}
   .about {gap:26px}
-  .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
   .skill-grid,.cert-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:680px) {

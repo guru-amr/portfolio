@@ -8,7 +8,6 @@ import Projects from '../sections/Projects'
 import GitHub from '../sections/GitHub'
 import Skills from '../sections/Skills'
 import SectionPage from './SectionPage'
-import type { SectionTransition } from './SectionPage'
 import './PortfolioCarousel.css'
 
 const BounceCards = lazy(() => import('./BounceCards'))
@@ -34,17 +33,6 @@ const SECTIONS = {
 
 type SectionId = keyof typeof SECTIONS
 
-/** Each section opens with its own signature transition. */
-const TRANSITIONS: Record<SectionId, SectionTransition> = {
-  projects: 'rise',
-  education: 'curtain',
-  skills: 'wave',
-  experience: 'dissolve',
-  achievements: 'ink',
-  about: 'corner',
-  contact: 'iris',
-}
-
 const baseItems: ReadonlyArray<{ id: SectionId; src: string; title: string }> = [
   { id: 'projects', src: '/images/carousel/projects.jpg', title: 'Projects' },
   { id: 'education', src: '/images/carousel/education.jpg', title: 'Education' },
@@ -63,7 +51,7 @@ export default function PortfolioCarousel() {
   const stageRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const [stage, setStage] = useState({ width: 0, height: 0 })
-  const [selection, setSelection] = useState<{ id: SectionId; origin: string } | null>(null)
+  const [selection, setSelection] = useState<SectionId | null>(null)
 
   useEffect(() => {
     const node = stageRef.current
@@ -83,11 +71,19 @@ export default function PortfolioCarousel() {
   const cardSize = clamp(Math.round(stage.width * 0.2), 104, 210)
   const spread = Math.min(100, Math.max(28, Math.round((stage.width * 0.92 - cardSize) / (items.length - 1))))
 
-  function openSection(id: SectionId, point: { x: number; y: number }) {
+  useEffect(() => {
+    const onPopState = (event: PopStateEvent) => {
+      const id = event.state?.sectionId as SectionId | undefined
+      if (id && id in SECTIONS) setSelection(id)
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  function openSection(id: SectionId) {
     triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const x = clamp(point.x / window.innerWidth * 100, 0, 100)
-    const y = clamp(point.y / window.innerHeight * 100, 0, 100)
-    setSelection({ id, origin: `${x}% ${y}%` })
+    window.history.pushState({ sectionId: id }, '', window.location.href)
+    setSelection(id)
   }
 
   function closeSection() {
@@ -95,8 +91,8 @@ export default function PortfolioCarousel() {
     requestAnimationFrame(() => triggerRef.current?.focus?.())
   }
 
-  const CurrentSection = selection ? SECTIONS[selection.id] : null
-  const currentItem = selection ? items.find(item => item.id === selection.id) : null
+  const CurrentSection = selection ? SECTIONS[selection] : null
+  const currentItem = selection ? items.find(item => item.id === selection) : null
 
   return (
     <section className="section portfolio-flex" aria-labelledby="portfolio-flex-title">
@@ -122,7 +118,7 @@ export default function PortfolioCarousel() {
               radius={25}
               shadow
               enableHover
-              onCardClick={(index, point) => openSection(items[index].id, point)}
+              onCardClick={index => openSection(items[index].id)}
             />
           </Suspense>
         )}
@@ -130,8 +126,7 @@ export default function PortfolioCarousel() {
 
       {CurrentSection && currentItem && (
         <SectionPage
-          transition={TRANSITIONS[currentItem.id]}
-          inkOrigin={selection?.origin}
+          transition="curtain"
           title={currentItem.title}
           showHeading={false}
           onClosed={closeSection}

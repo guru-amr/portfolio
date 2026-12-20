@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
-import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import './SectionPage.css'
 
@@ -32,7 +31,6 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
   const pageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const backRef = useRef<HTMLButtonElement>(null)
 
   const veilRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
@@ -45,6 +43,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
   const closeTimerRef = useRef<number | undefined>(undefined)
   const closingRef = useRef(false)
   const closedRef = useRef(false)
+  const historyBackedRef = useRef(false)
   const onClosedRef = useRef(onClosed)
   onClosedRef.current = onClosed
 
@@ -98,7 +97,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
       if (veil) gsap.set(veil, { display: 'none' })
       if (wipe) gsap.set(wipe, { display: 'none' })
       if (transition === 'ink' && !inner.contains(document.activeElement)) {
-        backRef.current?.focus({ preventScroll: true })
+        scroll.focus({ preventScroll: true })
       }
     }
 
@@ -471,14 +470,24 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
     shell?.setAttribute('inert', '')
     window.dispatchEvent(new Event('portfolio:overlay-open'))
 
-    const focusFrame = requestAnimationFrame(() => backRef.current?.focus())
+    const focusFrame = requestAnimationFrame(() => scrollRef.current?.focus({ preventScroll: true }))
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        closeRef.current()
+        if (closingRef.current || historyBackedRef.current) return
+        if (window.history.state?.sectionId) {
+          historyBackedRef.current = true
+          window.history.back()
+        } else {
+          closeRef.current()
+        }
       }
     }
+    const onPopState = () => {
+      closeRef.current()
+    }
     window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('popstate', onPopState)
 
     return () => {
       cancelAnimationFrame(focusFrame)
@@ -486,6 +495,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
       shell?.removeAttribute('inert')
       window.dispatchEvent(new Event('portfolio:overlay-close'))
       window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('popstate', onPopState)
     }
   }, [])
 
@@ -505,26 +515,16 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
       aria-label={title}
     >
       <div ref={innerRef} className="section-page__inner">
-        <header className="section-page__bar">
-          <button
-            ref={backRef}
-            type="button"
-            className="section-page__back"
-            onClick={requestClose}
-            aria-label={`Back to the portfolio from ${title}`}
-          >
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>Back</span>
-          </button>
-          {showHeading && (
+        {showHeading && (
+          <header className="section-page__bar">
             <div className="section-page__heading">
               <span className="section-page__eyebrow">Portfolio</span>
               <span className="section-page__title">{title}</span>
               {subtitle && <span className="section-page__subtitle">{subtitle}</span>}
             </div>
-          )}
-        </header>
-        <div ref={scrollRef} className="section-page__scroll">
+          </header>
+        )}
+        <div ref={scrollRef} className="section-page__scroll" tabIndex={-1}>
           {children}
         </div>
       </div>
