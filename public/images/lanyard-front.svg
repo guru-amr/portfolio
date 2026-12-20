@@ -57,8 +57,4 @@
     <rect x="568" y="1036" width="222" height="66" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
     <text x="679" y="1079" text-anchor="middle" fill="#1e293b">n8n · AI</text>
   </g>
-
-  <rect x="88" y="1196" width="848" height="156" rx="24" fill="#0f172a"/>
-  <text x="132" y="1260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" letter-spacing="3" fill="#7dd3fc">DANDELION 2026 HACKATHON</text>
-  <text x="132" y="1312" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#ffffff">1st Place · Madha Engineering College</text>
 </svg>

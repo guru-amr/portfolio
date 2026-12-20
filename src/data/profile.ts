@@ -10,8 +10,7 @@ export const profile = {
     'I enjoy understanding how software works behind the scenes, from designing REST APIs and managing databases to building complete applications that solve practical problems.',
     'My primary interests are Java backend development, Spring Boot, database management, and workflow automation. Through academic projects and hackathons, I’ve gained hands-on experience building applications and collaborating with development teams.'
   ],
-  contact:'I’m interested in software development , backend engineering, and collaborative projects. Feel free to reach out.',
-  award:{name:'Dandelion 2026 Hackathon',host:'Madha Engineering College',description:'Secured first place at the Dandelion 2026 Hackathon hosted by Madha Engineering College.'}
+  contact:'I’m interested in software development , backend engineering, and collaborative projects. Feel free to reach out.'
 }
 export const navigation = [['home','Home'],['about','About'],['experience','Experience'],['skills','Skills'],['projects','Projects'],['achievements','Achievements'],['education','Education'],['contact','Contact']]
 export const hasResume = import.meta.env.VITE_RESUME_AVAILABLE === 'true'

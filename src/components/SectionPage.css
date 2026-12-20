@@ -109,6 +109,13 @@
   -webkit-overflow-scrolling: touch;
   scroll-padding-top: 24px;
   padding-bottom: clamp(24px, 4vw, 56px);
+  outline: none;
+}
+
+.section-page__scroll:has(> .achievements-page) {
+  padding-bottom: 0;
+  scrollbar-gutter: auto;
+  overflow: hidden;
 }
 
 .section-page__scroll::-webkit-scrollbar {

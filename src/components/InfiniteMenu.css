@@ -1,0 +1,160 @@
+.infinite-menu {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.infinite-menu:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.infinite-menu__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.infinite-menu__canvas:active {
+  cursor: grabbing;
+}
+
+.infinite-menu__custom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.infinite-menu__info {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--infinite-menu-text, #ffffff);
+  text-shadow: var(--infinite-menu-shadow, 0 2px 18px rgba(0, 0, 0, 0.45));
+}
+
+.infinite-menu__title,
+.infinite-menu__description,
+.infinite-menu__action {
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.infinite-menu__info[data-moving='true'] .infinite-menu__title,
+.infinite-menu__info[data-moving='true'] .infinite-menu__description,
+.infinite-menu__info[data-moving='true'] .infinite-menu__action {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.infinite-menu__info[data-layout='side'] .infinite-menu__title {
+  position: absolute;
+  top: 50%;
+  left: clamp(20px, 4vw, 56px);
+  max-width: calc(50% - var(--infinite-menu-tile, 120px) - clamp(28px, 4.5vw, 64px));
+  margin: 0;
+  transform: translateY(-50%);
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.infinite-menu__info[data-layout='side'][data-moving='true'] .infinite-menu__title {
+  transform: translateY(calc(-50% + 8px));
+}
+
+.infinite-menu__info[data-layout='side'] .infinite-menu__description {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 4vw, 56px);
+  max-width: calc(50% - var(--infinite-menu-tile, 120px) - clamp(28px, 4.5vw, 64px));
+  margin: 0;
+  transform: translateY(-50%);
+  font-size: clamp(0.88rem, 1.05vw, 1.02rem);
+  line-height: 1.5;
+  text-align: right;
+  opacity: 0.9;
+}
+
+.infinite-menu__info[data-layout='side'][data-moving='true'] .infinite-menu__description {
+  opacity: 0;
+  transform: translateY(calc(-50% + 8px));
+}
+
+.infinite-menu__info[data-layout='side'] .infinite-menu__action {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4vh, 36px);
+  transform: translateX(-50%);
+}
+
+.infinite-menu__info[data-layout='side'][data-moving='true'] .infinite-menu__action {
+  transform: translate(-50%, 10px) scale(0.85);
+}
+
+.infinite-menu__info[data-layout='stacked'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 20px 22px;
+  text-align: center;
+}
+
+.infinite-menu__info[data-layout='stacked'] .infinite-menu__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.infinite-menu__info[data-layout='stacked'] .infinite-menu__description {
+  max-width: 420px;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__title,
+.infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__description,
+.infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__action {
+  transform: translateY(8px);
+}
+
+.infinite-menu__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--infinite-menu-accent, #ffffff);
+  color: var(--infinite-menu-on-accent, #120f17);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.infinite-menu__action:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.infinite-menu__info[data-layout='stacked'] .infinite-menu__action:hover {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinite-menu__title,
+  .infinite-menu__description,
+  .infinite-menu__action {
+    transition: none;
+  }
+}

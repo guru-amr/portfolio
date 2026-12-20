@@ -3,7 +3,7 @@
   text-align: center;
 }
 
-.portfolio-flex h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.portfolio-flex h2 { font-size: clamp(2.25rem, 5.2vw, 4rem); }
 
 .portfolio-flex-stage {
   width: 100%;
