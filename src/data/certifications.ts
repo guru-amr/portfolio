@@ -45,3 +45,6 @@ export const certifications: Certification[] = [
     preview: '/images/certificates/nrm-nptel.jpg',
   },
 ]
+
+
+
