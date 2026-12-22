@@ -46,7 +46,7 @@ Without a production origin, the sitemap contains no URLs. No deployment has bee
 
 ## Visual assets
 
-The supplied photograph at `public/images/gururajasekar.jpg` appears in the 3D hero, About section, and social preview. The hero uses native CSS perspective and pointer-driven depth. The generated illustrations below are retained as alternate artwork, with the skyline still used in Contact. The project previews are coded illustrations with example data and are labeled in the interface. Project preview components live in `src/assets/projects/`. The custom GP mark lives at `public/favicon.svg`.
+The supplied photograph at `public/images/gururajasekar.jpg` appears in the 3D hero, About section, and social preview. The hero uses native CSS perspective and pointer-driven depth. The generated illustrations below are retained as alternate artwork, with the skyline still used in Contact. The project previews are coded illustrations with example data and are labeled in the interface. Project preview components live in `src/assets/projects/`.
 
 Shared image prompt: “Original premium cinematic Japanese anime editorial background painting for professional portfolio, restrained navy #070B14 cyan and amber, intricate architectural linework, soft filmic light, no writing or logos. Recurring fictional young Indian developer with medium brown skin, wavy black hair, slim dark glasses and charcoal hoodie when visible.”
 

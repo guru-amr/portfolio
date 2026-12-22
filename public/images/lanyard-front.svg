@@ -21,9 +21,6 @@
 
   <text x="88" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="600" letter-spacing="5" fill="#0284c7">PORTFOLIO PASS · 2026</text>
 
-  <rect x="88" y="276" width="168" height="168" rx="34" fill="url(#accent)"/>
-  <path d="M164 328a30 30 0 1 0 0 56v-25h-22m42 34v-68h25a19 19 0 0 1 0 38h-25" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-
   <rect x="736" y="324" width="200" height="58" rx="29" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
   <circle cx="772" cy="353" r="9" fill="#0284c7"/>
   <text x="794" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="600" fill="#0369a1">AVAILABLE</text>
