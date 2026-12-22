@@ -7,12 +7,22 @@ import Intro from './components/intro/Intro'
 import {projects} from './data/projects'
 const Details=lazy(()=>import('./pages/ProjectDetails'))
 const NotFound=lazy(()=>import('./pages/NotFound'))
+const INTRO_SEEN_KEY='portfolio-intro-seen'
+
+function shouldPlayIntro(){
+  if(window.location.pathname!=='/') return false
+  try{
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY)!=='1'
+  }catch{
+    return true
+  }
+}
 
 export default function App(){
   const {pathname,hash}=useLocation()
-  const [introVisible,setIntroVisible]=useState(()=>window.location.pathname==='/')
-  const [revealed,setRevealed]=useState(()=>window.location.pathname!=='/')
-  const [lanyardStarted,setLanyardStarted]=useState(()=>window.location.pathname!=='/')
+  const [introVisible,setIntroVisible]=useState(shouldPlayIntro)
+  const [revealed,setRevealed]=useState(()=>!introVisible)
+  const [lanyardStarted,setLanyardStarted]=useState(()=>!introVisible)
 
   useEffect(()=>{
     if(hash){
@@ -31,6 +41,11 @@ export default function App(){
   // warm the Lanyard chunk so the ID card can drop in the moment we reveal.
   useEffect(()=>{
     if(!introVisible) return
+    try{
+      window.sessionStorage.setItem(INTRO_SEEN_KEY,'1')
+    }catch{
+      // Ignore storage errors (e.g. restricted browsing contexts).
+    }
     void import('./components/Lanyard')
     const previousOverflow=document.body.style.overflow
     document.body.style.overflow='hidden'

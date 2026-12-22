@@ -47,11 +47,22 @@ const items = baseItems.map(item => ({ ...item, alt: item.title }))
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
+function clearSectionState() {
+  const state = window.history.state
+  if (state && typeof state === 'object' && 'sectionId' in state) {
+    const rest = { ...(state as Record<string, unknown>) }
+    delete rest.sectionId
+    window.history.replaceState(Object.keys(rest).length ? rest : null, '', window.location.href)
+  }
+}
+
 export default function PortfolioCarousel() {
   const stageRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const [stage, setStage] = useState({ width: 0, height: 0 })
   const [selection, setSelection] = useState<SectionId | null>(null)
+  const selectionRef = useRef<SectionId | null>(null)
+  selectionRef.current = selection
 
   useEffect(() => {
     const node = stageRef.current
@@ -72,7 +83,9 @@ export default function PortfolioCarousel() {
   const spread = Math.min(100, Math.max(28, Math.round((stage.width * 0.92 - cardSize) / (items.length - 1))))
 
   useEffect(() => {
+    clearSectionState()
     const onPopState = (event: PopStateEvent) => {
+      if (selectionRef.current) return
       const id = event.state?.sectionId as SectionId | undefined
       if (id && id in SECTIONS) setSelection(id)
     }
@@ -82,11 +95,14 @@ export default function PortfolioCarousel() {
 
   function openSection(id: SectionId) {
     triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    window.history.pushState({ sectionId: id }, '', window.location.href)
+    const state = window.history.state
+    const nextState = state && typeof state === 'object' ? { ...state, sectionId: id } : { sectionId: id }
+    window.history.pushState(nextState, '', window.location.href)
     setSelection(id)
   }
 
   function closeSection() {
+    clearSectionState()
     setSelection(null)
     requestAnimationFrame(() => triggerRef.current?.focus?.())
   }
@@ -126,6 +142,7 @@ export default function PortfolioCarousel() {
 
       {CurrentSection && currentItem && (
         <SectionPage
+          key={currentItem.id}
           transition="curtain"
           title={currentItem.title}
           showHeading={false}
