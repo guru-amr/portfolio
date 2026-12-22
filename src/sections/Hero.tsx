@@ -1,14 +1,19 @@
 import {lazy, Suspense} from 'react'
 import {ArrowUpRight} from 'lucide-react'
-import {Link} from 'react-router-dom'
 import {profile} from '../data/profile'
 import {ResumeButton} from '../components/Button'
+import SpecularButton from '../components/SpecularButton'
 import TechText from '../components/TechText'
 import './Hero.css'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
 
 export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boolean;showLanyard?:boolean}){
+  const scrollToPortfolio = () => {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    document.getElementById('portfolio-flex-title')?.scrollIntoView({behavior})
+  }
+
   return <section id="home" className={revealed?'landing landing--revealed':'landing'}>
     <div className="wrap landing-layout">
       <div className="landing-copy">
@@ -49,7 +54,27 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
         <p className="landing-title">{profile.title}</p>
         <p className="landing-summary">{profile.introduction}</p>
         <div className="landing-actions">
-          <Link className="landing-primary" to="/#portfolio-flex-title">Explore portfolio <ArrowUpRight size={18}/></Link>
+          <SpecularButton
+            className="landing-specular"
+            size="md"
+            radius={12}
+            tint="#0284c7"
+            tintOpacity={0.95}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#0369a1"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
+            onClick={scrollToPortfolio}
+          >
+            Explore portfolio <ArrowUpRight size={18}/>
+          </SpecularButton>
           <ResumeButton/>
         </div>
       </div>
