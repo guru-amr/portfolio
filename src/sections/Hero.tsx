@@ -58,11 +58,11 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
             className="landing-specular"
             size="md"
             radius={12}
-            tint="#0284c7"
+            tint="#000000"
             tintOpacity={0.95}
             textColor="#ffffff"
             lineColor="#ffffff"
-            baseColor="#0369a1"
+            baseColor="#525252"
             intensity={1}
             idleIntensity={0.35}
             shineSize={10}
