@@ -3,6 +3,7 @@ import {ArrowUpRight} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {profile} from '../data/profile'
 import {ResumeButton} from '../components/Button'
+import TechText from '../components/TechText'
 import './Hero.css'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
@@ -12,7 +13,39 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
     <div className="wrap landing-layout">
       <div className="landing-copy">
         <p className="landing-label">Computer Science Undergraduate</p>
-        <h1>Gururajasekar <span>P</span></h1>
+        <h1 className="landing-name">
+          <span className="sr-only">{profile.name}</span>
+          <span className="landing-name-effect" aria-hidden="true">
+            <TechText
+              text={profile.name}
+              fontFamily='"Space Grotesk", sans-serif'
+              fontWeight={600}
+              fontSize={150}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="none"
+              introDuration={2}
+              clickKick
+              guides={false}
+              letterSpacing={-0.05}
+              accentColor="currentColor"
+              reach={200}
+              softness={0.7}
+              lineStyle="dashed"
+              strokeWidth={1.5}
+              speed={1}
+              bounce={0.4}
+              selection
+              labels
+              color="currentColor"
+              align="left"
+              draggable
+              sweep
+            />
+          </span>
+        </h1>
         <p className="landing-title">{profile.title}</p>
         <p className="landing-summary">{profile.introduction}</p>
         <div className="landing-actions">
