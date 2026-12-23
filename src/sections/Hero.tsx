@@ -41,7 +41,7 @@ export default function Hero({
           <span className="landing-name-effect" aria-hidden="true">
             <TechText
               text={profile.name}
-              fontFamily='"Old Standard TT", Georgia, serif'
+              fontFamily='"Shippori Mincho", "Old Standard TT", Georgia, serif'
               fontWeight={700}
               fontSize={150}
               reveal="letter"

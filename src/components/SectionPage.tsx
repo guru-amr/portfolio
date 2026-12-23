@@ -13,6 +13,7 @@ export type SectionTransition =
   | 'ink'
   | 'corner'
   | 'iris'
+  | 'boat'
 
 type Props = {
   transition: SectionTransition
@@ -39,6 +40,11 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
   const waveRef = useRef<SVGPathElement>(null)
   const alphaRef = useRef<SVGFEFuncAElement>(null)
   const wipeRef = useRef<HTMLDivElement>(null)
+  const boatRef = useRef<HTMLDivElement>(null)
+  const hullRef = useRef<HTMLDivElement>(null)
+  const contactRef = useRef<HTMLDivElement>(null)
+  const lanternRef = useRef<HTMLSpanElement>(null)
+  const reflectionRef = useRef<HTMLDivElement>(null)
 
   const timelineRef = useRef<gsap.core.Timeline | null>(null)
   const settleTimerRef = useRef<number | undefined>(undefined)
@@ -78,6 +84,11 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
     const wave = waveRef.current
     const alpha = alphaRef.current
     const wipe = wipeRef.current
+    const boat = boatRef.current
+    const hull = hullRef.current
+    const contact = contactRef.current
+    const lantern = lanternRef.current
+    const reflection = reflectionRef.current
 
     const tl = gsap.timeline()
     timelineRef.current = tl
@@ -98,6 +109,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
       if (bar) gsap.set(bar, { y: 0, opacity: 1 })
       if (veil) gsap.set(veil, { display: 'none' })
       if (wipe) gsap.set(wipe, { display: 'none' })
+      if (boat) gsap.set(boat, { display: 'none' })
       if (transition === 'ink' && !inner.contains(document.activeElement)) {
         scroll.focus({ preventScroll: true })
       }
@@ -295,6 +307,130 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         reveal(0.55)
         break
       }
+
+      /* Sumi-e wooden riverboat sailing left → right to unveil each section. */
+      case 'boat': {
+        const vw = window.innerWidth
+        const bw = boat?.offsetWidth || Math.min(440, Math.max(270, vw * 0.34))
+        const startX = -bw - 40
+        const endX = vw + 120
+        gsap.set(inner, { opacity: 0 })
+        gsap.set(veil, {
+          display: 'block',
+          opacity: 0,
+          clipPath: 'inset(0% 0% 0% 0%)'
+        })
+        gsap.set(label, { y: 18, opacity: 0 })
+        if (boat) {
+          gsap.set(boat, {
+            display: 'block',
+            x: startX,
+            y: 0,
+            rotation: 0,
+            force3D: true
+          })
+        }
+        if (hull) {
+          gsap.set(hull, { x: 0, y: 0, rotation: 0, force3D: true })
+        }
+        if (contact) {
+          gsap.set(contact, { scaleX: 1, opacity: 0.9 })
+        }
+        tl.to(veil, { opacity: 1, duration: 0.34, ease: 'power2.out' }, 0)
+          .to(label, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.1)
+          .set(inner, { opacity: 1 }, 0.36)
+        if (boat) {
+          tl.to(
+            boat,
+            { x: endX, duration: 1.94, ease: 'none', force3D: true },
+            0.14
+          )
+        }
+        // Layered oar-stroke surges, bow lift, and settling troughs on the hull.
+        if (hull) {
+          tl.to(
+            hull,
+            {
+              keyframes: [
+                { x: 9, y: -7, rotation: -2.6, duration: 0.24, ease: 'power2.out' },
+                { x: -3, y: 4.5, rotation: 1.85, duration: 0.25, ease: 'sine.inOut' },
+                { x: 8, y: -6.5, rotation: -2.35, duration: 0.23, ease: 'power2.out' },
+                { x: -3.5, y: 5.5, rotation: 2.05, duration: 0.26, ease: 'sine.inOut' },
+                { x: 10, y: -7.5, rotation: -2.7, duration: 0.24, ease: 'power2.out' },
+                { x: -2.5, y: 4, rotation: 1.65, duration: 0.24, ease: 'sine.inOut' },
+                { x: 7, y: -5.5, rotation: -2.1, duration: 0.24, ease: 'power2.out' },
+                { x: 0, y: 1.5, rotation: 0.6, duration: 0.24, ease: 'sine.out' }
+              ],
+              force3D: true
+            },
+            0.14
+          )
+        }
+        if (contact) {
+          tl.to(
+            contact,
+            {
+              keyframes: [
+                { scaleX: 0.92, opacity: 0.58, duration: 0.24, ease: 'power2.out' },
+                { scaleX: 1.08, opacity: 1, duration: 0.25, ease: 'sine.inOut' },
+                { scaleX: 0.93, opacity: 0.62, duration: 0.23, ease: 'power2.out' },
+                { scaleX: 1.1, opacity: 1, duration: 0.26, ease: 'sine.inOut' },
+                { scaleX: 0.91, opacity: 0.56, duration: 0.24, ease: 'power2.out' },
+                { scaleX: 1.07, opacity: 0.96, duration: 0.24, ease: 'sine.inOut' },
+                { scaleX: 0.94, opacity: 0.64, duration: 0.24, ease: 'power2.out' },
+                { scaleX: 1.02, opacity: 0.88, duration: 0.24, ease: 'sine.out' }
+              ]
+            },
+            0.14
+          )
+        }
+        if (lantern) {
+          tl.to(
+            lantern,
+            {
+              keyframes: [
+                { x: -3.5, y: 1, opacity: 0.96, scale: 1.09, duration: 0.24, ease: 'sine.inOut' },
+                { x: 2.5, y: -1, opacity: 0.72, scale: 0.93, duration: 0.25, ease: 'sine.inOut' },
+                { x: -3, y: 1.2, opacity: 1, scale: 1.12, duration: 0.23, ease: 'sine.inOut' },
+                { x: 3, y: -1, opacity: 0.75, scale: 0.95, duration: 0.26, ease: 'sine.inOut' },
+                { x: -3.5, y: 1, opacity: 0.98, scale: 1.1, duration: 0.24, ease: 'sine.inOut' },
+                { x: 2, y: -0.8, opacity: 0.78, scale: 0.96, duration: 0.24, ease: 'sine.inOut' },
+                { x: -2.5, y: 0.8, opacity: 0.95, scale: 1.06, duration: 0.24, ease: 'sine.inOut' },
+                { x: 0, y: 0, opacity: 0.86, scale: 1, duration: 0.24, ease: 'sine.out' }
+              ]
+            },
+            0.14
+          )
+        }
+        if (reflection) {
+          tl.to(
+            reflection,
+            {
+              keyframes: [
+                { x: 5, y: 4, rotation: 1.4, scaleY: 0.9, opacity: 0.44, duration: 0.24, ease: 'power2.out' },
+                { x: -4, y: -2, rotation: -1, scaleY: 1.08, opacity: 0.64, duration: 0.25, ease: 'sine.inOut' },
+                { x: 5, y: 3.5, rotation: 1.2, scaleY: 0.92, opacity: 0.46, duration: 0.23, ease: 'power2.out' },
+                { x: -4, y: -2.5, rotation: -1.1, scaleY: 1.09, opacity: 0.65, duration: 0.26, ease: 'sine.inOut' },
+                { x: 6, y: 4, rotation: 1.5, scaleY: 0.89, opacity: 0.43, duration: 0.24, ease: 'power2.out' },
+                { x: -3, y: -1.5, rotation: -0.9, scaleY: 1.06, opacity: 0.62, duration: 0.24, ease: 'sine.inOut' },
+                { x: 4, y: 3, rotation: 1.1, scaleY: 0.93, opacity: 0.48, duration: 0.24, ease: 'power2.out' },
+                { x: 0, y: 0, rotation: 0, scaleY: 1, opacity: 0.56, duration: 0.24, ease: 'sine.out' }
+              ]
+            },
+            0.14
+          )
+        }
+        // Peel the mist veil left → right directly behind the sailing boat center.
+        tl.to(
+          veil,
+          { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.37, ease: 'none' },
+          0.39
+        ).to(label, { opacity: 0, y: -10, duration: 0.42, ease: 'power2.in' }, 1.12)
+        reveal(1.06)
+        tl.set(veil, { display: 'none' })
+        if (boat) tl.set(boat, { display: 'none' })
+        break
+      }
     }
 
     // Wall-clock fail-safe: reveal the page even if the ticker is clamped.
@@ -327,6 +463,11 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
     const wave = waveRef.current
     const alpha = alphaRef.current
     const wipe = wipeRef.current
+    const boat = boatRef.current
+    const hull = hullRef.current
+    const contact = contactRef.current
+    const lantern = lanternRef.current
+    const reflection = reflectionRef.current
 
     if (!page || !inner || !scroll || prefersReducedMotion()) {
       finish()
@@ -450,6 +591,102 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
           duration: 0.6,
           ease: 'power3.inOut'
         })
+        break
+      }
+
+      case 'boat': {
+        const vw = window.innerWidth
+        const bw = boat?.offsetWidth || Math.min(440, Math.max(270, vw * 0.34))
+        const startX = -bw - 40
+        const endX = vw + 120
+        dim(0)
+        gsap.set(veil, {
+          display: 'block',
+          opacity: 1,
+          clipPath: 'inset(0% 100% 0% 0%)'
+        })
+        gsap.set(label, { y: 0, opacity: 1 })
+        if (boat) {
+          gsap.set(boat, {
+            display: 'block',
+            x: startX,
+            y: 0,
+            rotation: 0,
+            force3D: true
+          })
+          tl.to(boat, { x: endX, duration: 1.38, ease: 'none', force3D: true }, 0)
+        }
+        if (hull) {
+          gsap.set(hull, { x: 0, y: 0, rotation: 0, force3D: true })
+          tl.to(
+            hull,
+            {
+              keyframes: [
+                { x: 8, y: -6.5, rotation: -2.4, duration: 0.23, ease: 'power2.out' },
+                { x: -3, y: 4.5, rotation: 1.8, duration: 0.23, ease: 'sine.inOut' },
+                { x: 9, y: -7, rotation: -2.6, duration: 0.23, ease: 'power2.out' },
+                { x: -3, y: 5, rotation: 1.9, duration: 0.23, ease: 'sine.inOut' },
+                { x: 7, y: -6, rotation: -2.1, duration: 0.23, ease: 'power2.out' },
+                { x: 0, y: 1.5, rotation: 0.5, duration: 0.23, ease: 'sine.out' }
+              ],
+              force3D: true
+            },
+            0
+          )
+        }
+        if (contact) {
+          tl.to(
+            contact,
+            {
+              keyframes: [
+                { scaleX: 0.92, opacity: 0.58, duration: 0.23, ease: 'power2.out' },
+                { scaleX: 1.08, opacity: 1, duration: 0.23, ease: 'sine.inOut' },
+                { scaleX: 0.91, opacity: 0.56, duration: 0.23, ease: 'power2.out' },
+                { scaleX: 1.09, opacity: 1, duration: 0.23, ease: 'sine.inOut' },
+                { scaleX: 0.93, opacity: 0.62, duration: 0.23, ease: 'power2.out' },
+                { scaleX: 1.02, opacity: 0.88, duration: 0.23, ease: 'sine.out' }
+              ]
+            },
+            0
+          )
+        }
+        if (lantern) {
+          tl.to(
+            lantern,
+            {
+              keyframes: [
+                { x: -3, y: 1, opacity: 0.96, scale: 1.09, duration: 0.23, ease: 'sine.inOut' },
+                { x: 2.5, y: -1, opacity: 0.72, scale: 0.93, duration: 0.23, ease: 'sine.inOut' },
+                { x: -3.5, y: 1.2, opacity: 1, scale: 1.12, duration: 0.23, ease: 'sine.inOut' },
+                { x: 2.5, y: -1, opacity: 0.76, scale: 0.95, duration: 0.23, ease: 'sine.inOut' },
+                { x: -2.5, y: 0.8, opacity: 0.96, scale: 1.07, duration: 0.23, ease: 'sine.inOut' },
+                { x: 0, y: 0, opacity: 0.86, scale: 1, duration: 0.23, ease: 'sine.out' }
+              ]
+            },
+            0
+          )
+        }
+        if (reflection) {
+          tl.to(
+            reflection,
+            {
+              keyframes: [
+                { x: 5, y: 3.5, rotation: 1.3, scaleY: 0.9, opacity: 0.45, duration: 0.23, ease: 'power2.out' },
+                { x: -4, y: -2, rotation: -1, scaleY: 1.08, opacity: 0.64, duration: 0.23, ease: 'sine.inOut' },
+                { x: 5, y: 4, rotation: 1.4, scaleY: 0.89, opacity: 0.44, duration: 0.23, ease: 'power2.out' },
+                { x: -4, y: -2.2, rotation: -1.1, scaleY: 1.08, opacity: 0.65, duration: 0.23, ease: 'sine.inOut' },
+                { x: 4, y: 3, rotation: 1.1, scaleY: 0.92, opacity: 0.48, duration: 0.23, ease: 'power2.out' },
+                { x: 0, y: 0, rotation: 0, scaleY: 1, opacity: 0.56, duration: 0.23, ease: 'sine.out' }
+              ]
+            },
+            0
+          )
+        }
+        tl.to(
+          veil,
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.97, ease: 'none' },
+          0.18
+        ).to(label, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 1.12)
         break
       }
     }
@@ -582,6 +819,144 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         <div ref={veilRef} className="section-page__veil section-page__veil--ink" aria-hidden="true">
           <span ref={labelRef} className="section-page__veil-label">{title}</span>
         </div>
+      )}
+
+      {transition === 'boat' && (
+        <>
+          <div ref={veilRef} className="section-page__veil section-page__veil--boat" aria-hidden="true">
+            <span ref={labelRef} className="section-page__boat-title">
+              {title}
+              <span className="section-page__boat-dot" />
+            </span>
+            <svg className="section-page__boat-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="boat-water-wash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#cfc0a5" stopOpacity="0.46" />
+                  <stop offset="48%" stopColor="#ddd0b8" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#ede2ce" stopOpacity="0.55" />
+                </linearGradient>
+                <linearGradient id="boat-mountain-far" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#c9bca6" stopOpacity="0.42" />
+                  <stop offset="100%" stopColor="#e8dac2" stopOpacity="0.06" />
+                </linearGradient>
+                <linearGradient id="boat-mountain-mid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#b0a28c" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#e3d5bc" stopOpacity="0.1" />
+                </linearGradient>
+              </defs>
+              {/* Distant misty mountain ridges */}
+              <path
+                d="M 0 108 C 120 70, 220 52, 340 78 C 460 104, 590 42, 740 62 C 890 82, 1020 34, 1180 68 C 1290 92, 1370 76, 1440 88 L 1440 168 L 0 168 Z"
+                fill="url(#boat-mountain-far)"
+              />
+              <path
+                d="M 0 140 C 160 102, 310 128, 490 96 C 640 68, 790 124, 960 106 C 1120 90, 1270 122, 1440 98 L 1440 168 L 0 168 Z"
+                fill="url(#boat-mountain-mid)"
+              />
+              {/* Calm river surface */}
+              <rect x="0" y="168" width="1440" height="92" fill="url(#boat-water-wash)" />
+              <line x1="0" y1="168" x2="1440" y2="168" stroke="#5f5243" strokeOpacity="0.26" strokeWidth="1" />
+              {/* Subtle sumi-e water shimmer strokes */}
+              <g strokeLinecap="round" fill="none">
+                <line x1="90" y1="184" x2="290" y2="184" stroke="#faf4e8" strokeOpacity="0.55" strokeWidth="1.4" />
+                <line x1="520" y1="196" x2="820" y2="196" stroke="#7a6855" strokeOpacity="0.16" strokeWidth="1.1" />
+                <line x1="980" y1="186" x2="1240" y2="186" stroke="#e04f1a" strokeOpacity="0.14" strokeWidth="1.2" />
+                <line x1="210" y1="214" x2="470" y2="214" stroke="#7a6855" strokeOpacity="0.14" strokeWidth="1" />
+                <line x1="760" y1="226" x2="1120" y2="226" stroke="#faf4e8" strokeOpacity="0.48" strokeWidth="1.5" />
+                <line x1="1180" y1="242" x2="1390" y2="242" stroke="#7a6855" strokeOpacity="0.12" strokeWidth="1" />
+              </g>
+            </svg>
+          </div>
+
+          <div ref={boatRef} className="section-page__boat" aria-hidden="true">
+            {/* Hidden filter for rippled watercolor reflection */}
+            <svg width="0" height="0" className="section-page__boat-defs" focusable="false">
+              <defs>
+                <filter id="sumi-water-ripple" x="-8%" y="-8%" width="116%" height="120%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.014 0.24" numOctaves="2" seed="7" result="wave" />
+                  <feDisplacementMap in="SourceGraphic" in2="wave" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+            </svg>
+
+            {/* Long trailing wake & mist behind stern */}
+            <div className="section-page__boat-wake-trail" />
+
+            {/* Rippling flipped water reflection directly below the hull waterline */}
+            <div ref={reflectionRef} className="section-page__boat-reflection">
+              <img src="/images/sumi-boat.png" alt="" draggable={false} decoding="async" />
+              <span className="section-page__boat-lantern-water" />
+            </div>
+
+            {/* Hull contact shadow & surface ripples right at the waterline */}
+            <div ref={contactRef} className="section-page__boat-contact" />
+            <svg className="section-page__boat-ripples" viewBox="0 0 1024 120" preserveAspectRatio="none">
+              {/* Bow curl spray */}
+              <path
+                d="M 812 52 C 838 46, 858 38, 868 28 C 858 46, 846 56, 822 60 Z"
+                fill="#fffaf0"
+                fillOpacity="0.72"
+              />
+              <path
+                d="M 790 56 Q 832 52, 866 42"
+                fill="none"
+                stroke="#fffdf7"
+                strokeOpacity="0.82"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+              {/* Main bow-to-stern waterline sheen */}
+              <path
+                d="M 155 58 Q 490 66, 838 56"
+                fill="none"
+                stroke="#fff9ee"
+                strokeOpacity="0.65"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 110 66 Q 485 74, 862 63"
+                fill="none"
+                stroke="#3d3126"
+                strokeOpacity="0.22"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              {/* Expanding V-wake lines trailing behind stern */}
+              <path
+                d="M 162 62 Q 40 66, -120 72"
+                fill="none"
+                stroke="#fffaf0"
+                strokeOpacity="0.55"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 140 72 Q 20 82, -140 94"
+                fill="none"
+                stroke="#e04f1a"
+                strokeOpacity="0.24"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              {/* Oar dip concentric ripples */}
+              <ellipse className="section-page__boat-oar-ripple" cx="30" cy="84" rx="28" ry="6" fill="none" stroke="#fffaf0" strokeWidth="1.8" />
+              <ellipse className="section-page__boat-oar-ripple section-page__boat-oar-ripple--2" cx="30" cy="84" rx="46" ry="9" fill="none" stroke="#4f4033" strokeWidth="1.2" />
+            </svg>
+
+            {/* Realistic painted wooden wasen boat + boatman */}
+            <div ref={hullRef} className="section-page__boat-hull">
+              <div className="section-page__boat-figure">
+                <img className="section-page__boat-img" src="/images/sumi-boat.png" alt="" draggable={false} decoding="async" />
+                {/* Warm flickering lantern light bloom */}
+                <span ref={lanternRef} className="section-page__boat-lantern-glow" />
+              </div>
+            </div>
+
+            {/* Soft low river mist veil kissing the reflection edge */}
+            <div className="section-page__boat-mist" />
+          </div>
+        </>
       )}
     </div>
   )

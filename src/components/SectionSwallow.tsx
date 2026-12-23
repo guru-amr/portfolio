@@ -225,8 +225,8 @@ export default function SectionSwallow({ sectionId, scrollRef }: Props) {
 
       if (phase === 'waiting') {
         bird.style.opacity = '0'
-        // Wait for SectionPage curtain reveal (~1.55 s) before gliding in.
-        if (phaseTime >= 1.55) startApproach(pt)
+        // Wait for SectionPage boat transition (~2.08 s) before gliding in.
+        if (phaseTime >= 2.12) startApproach(pt)
       } else if (phase === 'approaching') {
         const duration = 1.95
         const rawT = clamp(phaseTime / duration, 0, 1)

@@ -236,6 +236,255 @@
   display: block;
 }
 
+/* ----------------------------------------------------- boat river transition */
+
+.section-page__veil--boat {
+  display: none;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 38%, #fbf4e6 0%, #f4e8d2 64%, #e9d9be 100%),
+    #f4e8d2;
+  will-change: clip-path, opacity;
+}
+
+.section-page__boat-title {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0.2em 0.5em;
+  font-family: "Shippori Mincho", "Old Standard TT", Georgia, serif;
+  font-size: clamp(2.1rem, 5.6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #1c1917;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.section-page__boat-dot {
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: #e04f1a;
+  flex: none;
+}
+
+.section-page__boat-horizon {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(190px, 44vh, 360px);
+  display: block;
+  pointer-events: none;
+}
+
+.section-page__boat {
+  position: absolute;
+  left: 0;
+  bottom: calc(clamp(190px, 44vh, 360px) * 0.354);
+  z-index: 10;
+  display: none;
+  width: clamp(280px, 35vw, 450px);
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+.section-page__boat-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-page__boat-hull {
+  position: relative;
+  z-index: 3;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+
+.section-page__boat-figure {
+  position: relative;
+  margin-bottom: -5.27%;
+  transform-origin: 50% 85%;
+  animation: boat-chop 0.37s ease-in-out infinite;
+  will-change: transform;
+}
+
+.section-page__boat-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px rgba(24, 18, 12, 0.22));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.7) 92%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.7) 92%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.section-page__boat-lantern-glow {
+  position: absolute;
+  left: 90.2%;
+  top: 19.8%;
+  width: 18%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.85;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 150, 0.72) 0%,
+    rgba(232, 92, 34, 0.42) 34%,
+    rgba(224, 79, 26, 0.14) 62%,
+    transparent 78%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.section-page__boat-reflection {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);
+  z-index: 1;
+  width: 100%;
+  height: 58%;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  opacity: 0.56;
+  pointer-events: none;
+  will-change: transform, opacity;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.26) 44%, transparent 90%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.26) 44%, transparent 90%);
+}
+
+.section-page__boat-reflection img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(-83.4%) scaleY(-0.52);
+  transform-origin: 50% 83.4%;
+  filter: url(#sumi-water-ripple) blur(0.6px) saturate(0.85) contrast(0.92);
+}
+
+.section-page__boat-lantern-water {
+  position: absolute;
+  left: 90.2%;
+  top: 0;
+  width: 13%;
+  height: 46%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(255, 198, 120, 0.68) 0%,
+    rgba(224, 79, 26, 0.34) 40%,
+    transparent 78%
+  );
+  filter: blur(2.5px);
+  animation: boat-lantern-shimmer 0.85s ease-in-out infinite alternate;
+}
+
+.section-page__boat-contact {
+  position: absolute;
+  left: 14%;
+  right: 15%;
+  bottom: -4px;
+  z-index: 2;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(28, 22, 16, 0.42) 0%, rgba(28, 22, 16, 0.14) 55%, transparent 78%);
+  filter: blur(2px);
+}
+
+.section-page__boat-wake-trail {
+  position: absolute;
+  right: 81%;
+  bottom: -10px;
+  z-index: 1;
+  width: 68%;
+  height: 22px;
+  background: linear-gradient(
+    to left,
+    rgba(255, 250, 240, 0.56) 0%,
+    rgba(255, 250, 240, 0.22) 38%,
+    rgba(224, 79, 26, 0.08) 68%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  border-radius: 999px;
+}
+
+.section-page__boat-ripples {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 100%;
+  aspect-ratio: 1024 / 120;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.section-page__boat-oar-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.72;
+  animation: boat-oar-ripple 1.2s ease-out infinite;
+}
+
+.section-page__boat-oar-ripple--2 {
+  animation-delay: 0.48s;
+}
+
+.section-page__boat-mist {
+  position: absolute;
+  left: -18%;
+  right: -12%;
+  top: 108%;
+  z-index: 5;
+  height: 24px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(248, 241, 227, 0.28) 22%,
+    rgba(248, 241, 227, 0.14) 55%,
+    rgba(248, 241, 227, 0.22) 82%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+@keyframes boat-oar-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes boat-lantern-shimmer {
+  0% {
+    transform: translateX(-50%) scaleX(0.88);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(1.16);
+    opacity: 0.88;
+  }
+}
+
 /* -------------------------------------------------------------- responsive */
 
 @media (max-width: 640px) {
@@ -261,8 +510,32 @@
   }
 }
 
+@keyframes boat-chop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg);
+  }
+  23% {
+    transform: translate3d(0.8px, -1.6px, 0) rotate(-0.65deg) skewX(-0.35deg);
+  }
+  49% {
+    transform: translate3d(-0.6px, 1.3px, 0) rotate(0.55deg) skewX(0.3deg);
+  }
+  74% {
+    transform: translate3d(0.5px, -1.1px, 0) rotate(-0.45deg) skewX(-0.25deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-page__back {
     transition: none;
+  }
+
+  .section-page__boat-figure,
+  .section-page__boat-oar-ripple,
+  .section-page__boat-lantern-water {
+    animation: none;
   }
 }
