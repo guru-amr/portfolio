@@ -1,0 +1,82 @@
+.sumi-parallax {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: #f5ecdc;
+}
+
+.sumi-parallax__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.sumi-parallax__tile {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 3106 / 887;
+  flex: 0 0 auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sumi-parallax__valley {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 118%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  user-select: none;
+  pointer-events: none;
+}
+
+.sumi-parallax__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sumi-parallax__veil--hero {
+  background:
+    linear-gradient(90deg, rgba(247, 239, 224, 0.48) 0%, rgba(247, 239, 224, 0.22) 44%, transparent 72%),
+    linear-gradient(0deg, #f5ecdc 0%, rgba(245, 236, 220, 0.82) 7%, transparent 24%);
+}
+
+.sumi-parallax__veil--explore {
+  background:
+    linear-gradient(180deg, #f5ecdc 0%, rgba(245, 236, 220, 0.4) 10%, transparent 26%);
+}
+
+@media (max-width: 780px) {
+  .sumi-parallax__veil--hero {
+    background:
+      linear-gradient(0deg, rgba(247, 239, 224, 0.62) 0%, rgba(247, 239, 224, 0.26) 52%, transparent 82%),
+      linear-gradient(0deg, #f5ecdc 0%, rgba(245, 236, 220, 0.8) 7%, transparent 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sumi-parallax__track,
+  .sumi-parallax__valley {
+    will-change: auto;
+  }
+}

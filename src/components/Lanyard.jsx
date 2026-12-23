@@ -723,12 +723,18 @@ const Lanyard = ({
   interactive = true,
   intro = true,
   paused = false,
+  onPerchUpdate,
+  onImpulseReady,
   className = '',
   style
 }) => {
   const containerRef = useRef(null);
   const settingsRef = useRef(null);
   const applyRef = useRef(null);
+  const onPerchUpdateRef = useRef(onPerchUpdate);
+  const onImpulseReadyRef = useRef(onImpulseReady);
+  onPerchUpdateRef.current = onPerchUpdate;
+  onImpulseReadyRef.current = onImpulseReady;
 
   settingsRef.current = {
     frontImage,
@@ -1097,11 +1103,56 @@ const Lanyard = ({
       clampGroup.position.copy(hang);
     };
 
+    const perchA = new THREE.Vector3();
+    const perchB = new THREE.Vector3();
+    const perchMid = new THREE.Vector3();
+    const perchTop = new THREE.Vector3();
+
+    const projectToView = vec => {
+      vec.applyQuaternion(sim.body.quaternion).add(sim.body.position).project(camera);
+      return {
+        x: (vec.x * 0.5 + 0.5) * view.width,
+        y: (-vec.y * 0.5 + 0.5) * view.height
+      };
+    };
+
+    const emitPerch = () => {
+      const cb = onPerchUpdateRef.current;
+      if (!cb) return;
+      const px = layout.width * 0.27;
+      const py = layout.height / 2;
+      perchA.set(px, py, 0);
+      perchB.set(px + 0.25, py, 0);
+      perchMid.set(0, 0, 0);
+      perchTop.set(0, py, 0);
+      const a = projectToView(perchA);
+      const b = projectToView(perchB);
+      const mid = projectToView(perchMid);
+      const top = projectToView(perchTop);
+      let dx = b.x - a.x;
+      let dy = b.y - a.y;
+      if (dx < 0) {
+        dx = -dx;
+        dy = -dy;
+      }
+      const upDist = Math.hypot(top.x - mid.x, top.y - mid.y);
+      const speed = Math.hypot(sim.body.velocity.x, sim.body.velocity.y) + sim.body.angular.length() * 0.6;
+      cb({
+        x: a.x,
+        y: a.y,
+        angle: Math.atan2(dy, dx),
+        scale: clamp(upDist / 170, 0.78, 1.45),
+        speed,
+        grabbed: !!sim.grab
+      });
+    };
+
     const render = () => {
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
       renderer.render(scene, camera);
+      emitPerch();
     };
 
     const physics = () => {
@@ -1288,12 +1339,19 @@ const Lanyard = ({
     window.addEventListener('portfolio:overlay-close', onOverlayClose);
 
     applyRef.current = apply;
+    onImpulseReadyRef.current?.((vy = -2.6, az = -0.7) => {
+      if (!alive) return;
+      sim.body.velocity.y += vy;
+      sim.body.angular.z += az;
+      start();
+    });
     resize();
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
       applyRef.current = null;
+      onImpulseReadyRef.current?.(null);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);

@@ -1,20 +1,38 @@
 import {lazy, Suspense} from 'react'
+import type {MutableRefObject} from 'react'
 import {ArrowUpRight} from 'lucide-react'
 import {profile} from '../data/profile'
 import {ResumeButton} from '../components/Button'
 import SpecularButton from '../components/SpecularButton'
 import TechText from '../components/TechText'
+import SumiParallax from '../components/SumiParallax'
+import type {LanyardImpulseFn, LanyardPerchState} from '../components/Lanyard'
 import './Hero.css'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
 
-export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boolean;showLanyard?:boolean}){
+type HeroProps = {
+  revealed?: boolean
+  showLanyard?: boolean
+  lanyardHostRef?: MutableRefObject<HTMLDivElement | null>
+  onPerchUpdate?: (state: LanyardPerchState) => void
+  onImpulseReady?: (fn: LanyardImpulseFn | null) => void
+}
+
+export default function Hero({
+  revealed = true,
+  showLanyard = revealed,
+  lanyardHostRef,
+  onPerchUpdate,
+  onImpulseReady,
+}: HeroProps) {
   const scrollToPortfolio = () => {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    document.getElementById('portfolio-flex-title')?.scrollIntoView({behavior})
+    document.getElementById('portfolio-flex-title')?.scrollIntoView({ behavior })
   }
 
-  return <section id="home" className={revealed?'landing landing--revealed':'landing'}>
+  return <section id="home" className={revealed ? 'landing landing--revealed' : 'landing'}>
+    <SumiParallax variant="hero" />
     <div className="wrap landing-layout">
       <div className="landing-copy">
         <p className="landing-label">Computer Science Undergraduate</p>
@@ -23,8 +41,8 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
           <span className="landing-name-effect" aria-hidden="true">
             <TechText
               text={profile.name}
-              fontFamily='"Space Grotesk", sans-serif'
-              fontWeight={600}
+              fontFamily='"Old Standard TT", Georgia, serif'
+              fontWeight={700}
               fontSize={150}
               reveal="letter"
               dashLength={4}
@@ -34,8 +52,8 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
               introDuration={2}
               clickKick
               guides={false}
-              letterSpacing={-0.05}
-              accentColor="currentColor"
+              letterSpacing={-0.02}
+              accentColor="#c2410c"
               reach={200}
               softness={0.7}
               lineStyle="dashed"
@@ -44,7 +62,7 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
               bounce={0.4}
               selection
               labels
-              color="currentColor"
+              color="#1c1917"
               align="left"
               draggable
               sweep
@@ -58,11 +76,11 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
             className="landing-specular"
             size="md"
             radius={12}
-            tint="#000000"
-            tintOpacity={0.95}
-            textColor="#ffffff"
-            lineColor="#ffffff"
-            baseColor="#525252"
+            tint="#1c1917"
+            tintOpacity={0.96}
+            textColor="#faf4e8"
+            lineColor="#ff9f68"
+            baseColor="#574b40"
             intensity={1}
             idleIntensity={0.35}
             shineSize={10}
@@ -73,26 +91,26 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
             proximity={250}
             onClick={scrollToPortfolio}
           >
-            Explore portfolio <ArrowUpRight size={18}/>
+            Explore portfolio <ArrowUpRight size={18} />
           </SpecularButton>
-          <ResumeButton/>
+          <ResumeButton />
         </div>
       </div>
-      <div className="landing-lanyard">
+      <div ref={lanyardHostRef} className="landing-lanyard">
         <Suspense fallback={null}>
           <Lanyard
             frontImage="/images/lanyard-card.jpg"
             imageFit="cover"
-            cardColor="#ffffff"
+            cardColor="#f7f0e2"
             orientation="portrait"
             finish="glossy"
             cornerRadius={0.3}
-            size={0.6}
+            size={0.5}
             anchor="center"
             strapLength={0.5}
-            strapColor="#111111"
+            strapColor="#1c1917"
             strapWidth={0.65}
-            metal="silver"
+            metal="graphite"
             gravity={1}
             damping={0.5}
             elasticity={0.5}
@@ -100,6 +118,8 @@ export default function Hero({revealed=true,showLanyard=revealed}:{revealed?:boo
             interactive
             intro
             paused={!showLanyard}
+            onPerchUpdate={onPerchUpdate}
+            onImpulseReady={onImpulseReady}
           />
         </Suspense>
       </div>

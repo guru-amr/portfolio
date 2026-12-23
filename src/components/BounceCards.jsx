@@ -42,7 +42,8 @@ export default function BounceCards({
   radius = 25,
   shadow = true,
   transformStyles,
-  onCardClick
+  onCardClick,
+  onCardUpdate
 }) {
   const rootRef = useRef(null);
   const cardRefs = useRef([]);
@@ -63,6 +64,8 @@ export default function BounceCards({
   });
   const settings = {
     slots,
+    containerWidth: Number(containerWidth) || 0,
+    containerHeight: Number(containerHeight) || 0,
     cardSize: Math.max(10, cardSize),
     delay: Math.max(0, animationDelay),
     stagger: Math.max(0, animationStagger),
@@ -76,6 +79,8 @@ export default function BounceCards({
   settingsRef.current = settings;
   const clickRef = useRef(onCardClick);
   clickRef.current = onCardClick;
+  const cardUpdateRef = useRef(onCardUpdate);
+  cardUpdateRef.current = onCardUpdate;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -169,6 +174,23 @@ export default function BounceCards({
           Math.abs(targetScale - card.scale) * 100 +
           (appeared ? 0 : 1);
         el.style.transform = `translate(-50%, -50%) translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, 0) rotate(${card.rotate.toFixed(3)}deg) scale(${Math.max(0, card.scale).toFixed(4)})`;
+        if (cardUpdateRef.current) {
+          const safeScale = Math.max(0, card.scale);
+          const half = s.cardSize / 2;
+          const rad = (card.rotate * Math.PI) / 180;
+          const lx = half * 0.42 * safeScale;
+          const ly = -half * safeScale;
+          const w = s.containerWidth || root.clientWidth;
+          const h = s.containerHeight || root.clientHeight;
+          cardUpdateRef.current(i, {
+            x: w / 2 + card.x + lx * Math.cos(rad) - ly * Math.sin(rad),
+            y: h / 2 + card.y + lx * Math.sin(rad) + ly * Math.cos(rad),
+            angle: rad,
+            scale: clamp(safeScale * (s.cardSize / 160), 0.72, 1.32),
+            speed: (Math.hypot(card.vx, card.vy) + Math.abs(card.vr) * 3) / 100,
+            visible: safeScale > 0.2
+          });
+        }
       }
 
       if (state.layer !== hovered) {

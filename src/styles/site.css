@@ -175,8 +175,12 @@ p {line-height:1.72}
 .contact-info>* {display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
 .contact-info svg {color:var(--cyan);flex:none}
 .copy-status {min-height:24px;color:var(--cyan);margin:8px 0;font-size:.84rem}
-.footer {border-top:1px solid var(--border);padding:26px 0}
-.footer-inner {display:flex;justify-content:center;align-items:center;gap:17px;flex-wrap:wrap}
+.footer {position:relative;z-index:1;border-top:0;background:transparent;padding:20px 0}
+main:has(> .portfolio) + .footer {margin-top:-70px;padding:12px 0 22px}
+.footer-inner {display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.footer .socials a {width:auto;height:auto;padding:8px;border:0;border-radius:0;background:transparent;color:#000000}
+.footer .socials a svg {display:block;flex:none;width:20px;height:20px}
+.footer .socials a:hover {background:transparent;border-color:transparent;color:#c2410c;transform:translateY(-2px)}
 .detail,.route-message {padding-top:calc(var(--nav-height) + 42px);padding-bottom:80px;min-height:60vh}
 .detail header {margin:18px 0 30px;display:grid;gap:14px}
 .detail h1,.route-message h1 {font-size:clamp(2.25rem,6.6vw,5.5rem);overflow-wrap:anywhere}
