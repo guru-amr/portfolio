@@ -1,0 +1,33 @@
+.swallow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.swallow-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 54px;
+  margin-left: -34px;
+  margin-top: -42px;
+  transform-origin: 34px 42px;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.swallow-bird__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(28, 25, 23, 0.18));
+}
+
+.swallow-group {
+  transition: opacity 0.12s ease;
+}

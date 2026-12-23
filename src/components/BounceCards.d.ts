@@ -5,6 +5,15 @@ export interface BounceCardsImage {
   alt?: string
 }
 
+export interface BounceCardState {
+  x: number
+  y: number
+  angle: number
+  scale: number
+  speed: number
+  visible: boolean
+}
+
 declare const BounceCards: ComponentType<{
   images?: Array<string | BounceCardsImage>
   className?: string
@@ -27,6 +36,7 @@ declare const BounceCards: ComponentType<{
   shadow?: boolean
   transformStyles?: string[]
   onCardClick?: (index: number, point: { x: number; y: number }) => void
+  onCardUpdate?: (index: number, state: BounceCardState) => void
 }>
 
 export default BounceCards

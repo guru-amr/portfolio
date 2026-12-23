@@ -1,5 +1,16 @@
 import type { ComponentType, CSSProperties } from 'react'
 
+export interface LanyardPerchState {
+  x: number
+  y: number
+  angle: number
+  scale: number
+  speed: number
+  grabbed: boolean
+}
+
+export type LanyardImpulseFn = (vy?: number, az?: number) => void
+
 declare const Lanyard: ComponentType<{
   frontImage?: string
   backImage?: string
@@ -22,6 +33,8 @@ declare const Lanyard: ComponentType<{
   interactive?: boolean
   intro?: boolean
   paused?: boolean
+  onPerchUpdate?: (state: LanyardPerchState) => void
+  onImpulseReady?: (fn: LanyardImpulseFn | null) => void
   className?: string
   style?: CSSProperties
 }>
