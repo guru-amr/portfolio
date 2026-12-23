@@ -28,6 +28,10 @@
   filter: drop-shadow(0 2px 3px rgba(28, 25, 23, 0.18));
 }
 
+.swallow-bird--dark .swallow-bird__svg {
+  filter: drop-shadow(0 0 2px rgba(246, 238, 224, 0.6)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
 .swallow-group {
   transition: opacity 0.12s ease;
 }

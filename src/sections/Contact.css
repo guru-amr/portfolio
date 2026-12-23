@@ -1,0 +1,339 @@
+.contact-postcard-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 2.4vw, 24px) clamp(16px, 4vw, 44px) clamp(38px, 5.5vw, 62px);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 42%, #fdf0dc 0%, #fae8d0 68%, #f3dec1 100%),
+    #fae8d0;
+  color: #171412;
+  overflow: hidden;
+}
+
+/* Subtle cotton washi paper grain */
+.contact-postcard-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.cp-corner-waves {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  width: 100%;
+  height: clamp(72px, 12vw, 130px);
+  pointer-events: none;
+}
+
+.cp-back {
+  position: absolute;
+  top: clamp(18px, 3vw, 30px);
+  left: clamp(18px, 3.2vw, 42px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: #171412;
+  font: 500 0.98rem/1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cp-back:hover {
+  color: #e04f1a;
+  transform: translateX(-3px);
+}
+
+.cp-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: clamp(6px, 0.8vw, 0px);
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.cp-title {
+  margin: 0;
+  font-family: "Old Standard TT", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.85rem, 6.4vw, 5.15rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #151210;
+}
+
+.cp-dot {
+  color: #e04f1a;
+}
+
+/* Exact vintage postcard frame & proportions matching mockup (582 : 799) */
+.cp-card {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 582fr) minmax(0, 799fr);
+  border-radius: 5px;
+  border: 1.5px solid #d6b48e;
+  background: #fbead3;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 249, 238, 0.7),
+    inset 0 0 24px rgba(176, 134, 84, 0.14),
+    0 24px 48px -22px rgba(42, 26, 12, 0.34),
+    0 6px 14px -6px rgba(42, 26, 12, 0.16);
+  overflow: hidden;
+}
+
+.cp-art-pane {
+  position: relative;
+  aspect-ratio: 582 / 571;
+  overflow: hidden;
+  background: #fdebd5;
+}
+
+.cp-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Right postcard message form with floating vertical divider inset top & bottom */
+.cp-form-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 3vw, 38px) clamp(24px, 3.2vw, 44px) clamp(22px, 2.8vw, 34px);
+  background:
+    linear-gradient(90deg, #fdecd8 0%, #f8e8d1 65%, #f5e2c6 100%);
+}
+
+.cp-form-pane::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: clamp(20px, 2.5vw, 30px);
+  bottom: clamp(20px, 2.5vw, 30px);
+  width: 1px;
+  background: rgba(52, 42, 33, 0.42);
+  pointer-events: none;
+}
+
+.cp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  gap: 0 clamp(20px, 2.4vw, 30px);
+  flex: 1;
+}
+
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(18px, 2.3vw, 28px);
+}
+
+.cp-field--full {
+  grid-column: 1 / -1;
+}
+
+.cp-field--message {
+  flex: 1;
+  margin-bottom: clamp(18px, 2.1vw, 26px);
+}
+
+.cp-field label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 0.96vw, 0.9rem);
+  font-weight: 500;
+  color: #211b16;
+  margin-bottom: 6px;
+}
+
+.cp-field input,
+.cp-field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.25px solid rgba(33, 27, 22, 0.72);
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 0 7px;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #171412;
+  outline: none;
+  transition: border-color 0.2s ease;
+  resize: none;
+}
+
+.cp-field textarea {
+  flex: 1;
+  min-height: clamp(120px, 14vw, 170px);
+}
+
+.cp-field input:focus,
+.cp-field textarea:focus {
+  border-bottom-color: #e04f1a;
+}
+
+.cp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cp-feedback {
+  margin: 10px 0 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #6b4e34;
+}
+
+.cp-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 4px;
+  background: #e04f1a;
+  color: #fff8ed;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 18px -10px rgba(194, 65, 12, 0.65);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cp-send:hover {
+  background: #c64112;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -10px rgba(194, 65, 12, 0.78);
+}
+
+.cp-send:active {
+  transform: scale(0.98);
+}
+
+.cp-send:focus-visible,
+.cp-back:focus-visible,
+.cp-links a:focus-visible {
+  outline: 2px solid #e04f1a;
+  outline-offset: 4px;
+}
+
+/* Social links on the left side of the Send message button */
+.cp-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 18px);
+}
+
+.cp-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #151210;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cp-links a:hover {
+  color: #e04f1a;
+  transform: translateY(-1px);
+}
+
+.cp-social-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: #151210;
+  color: #fae8d0;
+  transition: background 0.2s ease;
+}
+
+.cp-social-icon--round {
+  border-radius: 50%;
+}
+
+.cp-social-icon--square {
+  border-radius: 4px;
+}
+
+.cp-links a:hover .cp-social-icon {
+  background: #e04f1a;
+}
+
+.cp-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(21, 18, 16, 0.42);
+}
+
+@media (max-width: 780px) {
+  .contact-postcard-page {
+    justify-content: flex-start;
+    padding-top: 62px;
+  }
+
+  .cp-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-form-pane::before {
+    left: 22px;
+    right: 22px;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .cp-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cp-links {
+    justify-content: center;
+  }
+
+  .cp-feedback {
+    text-align: center;
+  }
+
+  .cp-send {
+    width: 100%;
+  }
+}

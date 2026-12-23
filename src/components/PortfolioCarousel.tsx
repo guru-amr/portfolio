@@ -164,6 +164,7 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
       {CurrentSection && currentItem && (
         <SectionPage
           key={currentItem.id}
+          sectionId={currentItem.id}
           transition="curtain"
           title={currentItem.title}
           showHeading={false}
