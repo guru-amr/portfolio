@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import type { ReactNode } from 'react'
+import SectionSwallow from './SectionSwallow'
 import './SectionPage.css'
 
 export type SectionTransition =
@@ -16,6 +17,7 @@ export type SectionTransition =
 type Props = {
   transition: SectionTransition
   inkOrigin?: string
+  sectionId?: string
   title: string
   subtitle?: string
   showHeading?: boolean
@@ -27,7 +29,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function SectionPage({ transition, inkOrigin = '50% 50%', title, subtitle, showHeading = true, onClosed, children }: Props) {
+export default function SectionPage({ transition, inkOrigin = '50% 50%', sectionId, title, subtitle, showHeading = true, onClosed, children }: Props) {
   const pageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -527,6 +529,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', title, 
         <div ref={scrollRef} className="section-page__scroll" tabIndex={-1}>
           {children}
         </div>
+        <SectionSwallow sectionId={sectionId} scrollRef={scrollRef} />
       </div>
 
       {(transition === 'curtain' || transition === 'corner') && (

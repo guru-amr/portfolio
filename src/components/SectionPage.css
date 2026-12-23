@@ -118,6 +118,11 @@
   overflow: hidden;
 }
 
+.section-page__scroll:has(> .contact-postcard-page) {
+  padding-bottom: 0;
+  background: #fae8d0;
+}
+
 .section-page__scroll::-webkit-scrollbar {
   width: 10px;
 }
