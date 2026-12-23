@@ -79,6 +79,11 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
     if (aboutStageRef) aboutStageRef.current = node
   }, [aboutStageRef])
 
+  useEffect(() => {
+    const img = new Image()
+    img.src = '/images/sumi-boat.png'
+  }, [])
+
   const handleCardUpdate = useCallback((index: number, state: BounceCardState) => {
     if (index === ABOUT_INDEX) onAboutCardUpdate?.(state)
   }, [onAboutCardUpdate])
@@ -165,7 +170,7 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
         <SectionPage
           key={currentItem.id}
           sectionId={currentItem.id}
-          transition="curtain"
+          transition="boat"
           title={currentItem.title}
           showHeading={false}
           onClosed={closeSection}
