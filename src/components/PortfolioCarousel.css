@@ -26,12 +26,3 @@
 .portfolio-flex .bounce-cards__card[data-active] {
   box-shadow: 0 4px 10px rgba(28, 25, 23, 0.2), 0 22px 44px -10px rgba(28, 25, 23, 0.44);
 }
-
-.portfolio-flex .bounce-cards__card img {
-  filter: sepia(0.14) saturate(0.92) contrast(1);
-  transition: filter 0.3s ease;
-}
-
-.portfolio-flex .bounce-cards__card[data-active] img {
-  filter: sepia(0.04) saturate(1) contrast(1.02);
-}
