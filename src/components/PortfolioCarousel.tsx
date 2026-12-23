@@ -37,13 +37,13 @@ const SECTIONS = {
 type SectionId = keyof typeof SECTIONS
 
 const baseItems: ReadonlyArray<{ id: SectionId; src: string; title: string }> = [
-  { id: 'projects', src: '/images/carousel/projects.jpg', title: 'Projects' },
-  { id: 'education', src: '/images/carousel/education.jpg', title: 'Education' },
-  { id: 'skills', src: '/images/carousel/skills.jpeg', title: 'Skills' },
+  { id: 'projects', src: '/images/carousel/projects.webp', title: 'Projects' },
+  { id: 'education', src: '/images/carousel/education.webp', title: 'Education' },
+  { id: 'skills', src: '/images/carousel/skills.webp', title: 'Skills' },
   { id: 'experience', src: '/images/carousel/experience.webp', title: 'Experience' },
   { id: 'achievements', src: '/images/carousel/achievements.webp', title: 'Achievements' },
   { id: 'contact', src: '/images/carousel/contact.webp', title: 'Contact' },
-  { id: 'about', src: '/images/carousel/guru.png', title: 'About' },
+  { id: 'about', src: '/images/carousel/about.webp', title: 'About' },
 ]
 
 const items = baseItems.map(item => ({ ...item, alt: item.title }))
@@ -150,7 +150,7 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
               animationDelay={0.5}
               animationStagger={0.06}
               borderWidth={5}
-              borderColor="#f7f0e2"
+              borderColor="#000000"
               radius={25}
               shadow
               enableHover

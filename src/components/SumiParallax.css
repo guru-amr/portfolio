@@ -75,6 +75,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .sumi-parallax__track,
   .sumi-parallax__valley {
     will-change: auto;
