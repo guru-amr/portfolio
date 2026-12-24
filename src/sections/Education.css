@@ -1,0 +1,674 @@
+/* Realistic antique cartographic atlas layout for Education */
+
+.edu-map-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 2.8vw, 32px) clamp(16px, 4vw, 48px) clamp(24px, 3.6vw, 40px);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 45%, #dfbe8c 0%, #c89f69 62%, #a67b48 100%);
+  color: #2b1d10;
+}
+
+/* --------------------------------------------------------------- map stage */
+
+.edu-map-stage {
+  position: relative;
+  max-width: 1240px;
+  width: 100%;
+  aspect-ratio: 1200 / 660;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #593b1f;
+  background: #e2caa0;
+  box-shadow:
+    0 28px 54px -24px rgba(34, 19, 6, 0.56),
+    0 0 0 5px rgba(235, 218, 186, 0.55),
+    0 0 0 6px rgba(89, 59, 31, 0.35),
+    inset 0 0 42px rgba(68, 41, 16, 0.25);
+}
+
+.edu-map-surface {
+  position: absolute;
+  inset: 0;
+  animation: atlas-settle 1.4s cubic-bezier(0.22, 0.85, 0.25, 1) both;
+  transform-origin: 50% 50%;
+}
+
+@keyframes atlas-settle {
+  0% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.edu-map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Soft moving golden-hour cloud shadows across the atlas */
+.edu-map-clouds {
+  position: absolute;
+  inset: -12% -40%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 28% 36% at 22% 38%, rgba(68, 44, 20, 0.14), transparent 70%),
+    radial-gradient(ellipse 24% 30% at 64% 62%, rgba(68, 44, 20, 0.11), transparent 72%),
+    radial-gradient(ellipse 30% 24% at 46% 24%, rgba(255, 248, 226, 0.16), transparent 68%);
+  animation: map-cloud-drift 22s linear infinite alternate;
+}
+
+@keyframes map-cloud-drift {
+  0% {
+    transform: translate3d(-4%, -2%, 0);
+  }
+  100% {
+    transform: translate3d(8%, 3%, 0);
+  }
+}
+
+/* Fine antique paper grain overlay */
+.edu-map-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(rgba(74, 48, 22, 0.35) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(110, 74, 38, 0.25) 0.5px, transparent 0.5px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 5px 7px;
+  mix-blend-mode: multiply;
+}
+
+.edu-map-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 76% 70% at 50% 48%, transparent 40%, rgba(56, 33, 13, 0.38) 100%);
+}
+
+/* Live antique brass compass needle aligned over the engraved compass rose */
+.edu-map-compass-needle {
+  position: absolute;
+  left: 87.4%;
+  top: 23.8%;
+  z-index: 2;
+  width: clamp(56px, 6.2vw, 82px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 3px rgba(32, 18, 6, 0.3));
+}
+
+.edu-map-compass-needle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.edu-map-needle-spin {
+  transform-box: view-box;
+  transform-origin: 30px 30px;
+  animation: compass-quiver 6.5s ease-in-out infinite;
+}
+
+@keyframes compass-quiver {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  28% {
+    transform: rotate(6deg);
+  }
+  52% {
+    transform: rotate(-1.5deg);
+  }
+  76% {
+    transform: rotate(4.2deg);
+  }
+}
+
+/* Distant birds gliding gently across the bay */
+.edu-map-birds {
+  position: absolute;
+  left: 34%;
+  top: 18%;
+  z-index: 2;
+  width: clamp(46px, 5vw, 68px);
+  opacity: 0.52;
+  pointer-events: none;
+  animation: map-birds-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes map-birds-drift {
+  0% {
+    transform: translate3d(-18px, 6px, 0);
+  }
+  100% {
+    transform: translate3d(38px, -10px, 0);
+  }
+}
+
+/* ----------------------------------------------------- trail & bootprints */
+
+.edu-map-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.edu-map-trail-ghost {
+  fill: none;
+  stroke: rgba(74, 48, 22, 0.32);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 0.015;
+}
+
+.edu-map-trail-bleed {
+  fill: none;
+  stroke: rgba(164, 58, 22, 0.22);
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  filter: blur(2px);
+}
+
+.edu-map-trail-active {
+  fill: none;
+  stroke: #9c3110;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.edu-map-footprint {
+  fill: rgba(74, 44, 20, 0.58);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.edu-map-footprint.is-stamped {
+  opacity: 0.62;
+}
+
+.edu-map-flag-cloth {
+  transform-box: view-box;
+  transform-origin: 0px -42px;
+  animation: edu-flag-wave 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes edu-flag-wave {
+  0% {
+    transform: skewY(-3deg) scaleX(0.94);
+  }
+  100% {
+    transform: skewY(4deg) scaleX(1.06);
+  }
+}
+
+/* ------------------------------------------- vintage trekking boy sprite */
+
+.edu-map-boy {
+  position: absolute;
+  left: 15.4%;
+  top: 74.2%;
+  z-index: 7;
+  width: clamp(54px, 5.6vw, 76px);
+  pointer-events: none;
+  transform: translate(-50%, -94%);
+  transform-origin: 50% 96%;
+  will-change: left, top, transform;
+}
+
+.edu-map-boy-sprite {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 280 / 360;
+  background: url('/images/trekking-boy-walk.png') 100% 0% / 200% 100% no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(34, 20, 8, 0.34));
+  user-select: none;
+}
+
+.edu-map-boy-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  z-index: 1;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(42, 26, 10, 0.44) 0%, transparent 74%);
+  filter: blur(2.2px);
+  transform-origin: center;
+}
+
+/* True 2-frame grounded walking gait (no jumping) */
+.edu-map-boy.is-walking .edu-map-boy-sprite {
+  animation: hiker-walk-cycle 0.42s steps(1, end) infinite;
+}
+
+.edu-map-boy.is-idle .edu-map-boy-sprite,
+.edu-map-boy.is-arrived .edu-map-boy-sprite {
+  background-position: 100% 0%;
+}
+
+/* Trailing sepia footstep dust puffs behind rear boot */
+.edu-map-dust {
+  position: absolute;
+  bottom: 2%;
+  left: 10%;
+  z-index: 1;
+  width: 11px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(164, 132, 92, 0.56) 0%, transparent 74%);
+  filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edu-map-boy.is-walking .edu-map-dust--1 {
+  animation: hiker-dust 0.84s ease-out infinite;
+}
+
+.edu-map-boy.is-walking .edu-map-dust--2 {
+  animation: hiker-dust 0.84s ease-out 0.28s infinite;
+}
+
+.edu-map-boy.is-walking .edu-map-dust--3 {
+  animation: hiker-dust 0.84s ease-out 0.56s infinite;
+}
+
+@keyframes hiker-walk-cycle {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 0%;
+  }
+}
+
+@keyframes hiker-dust {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-20px, -6px, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ----------------------------------------------------- wax seals & stops */
+
+.edu-map-stop {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+}
+
+.edu-map-stop.is-active,
+.edu-map-stop.is-expanded {
+  z-index: 8;
+}
+
+.edu-map-pin {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.wax-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.3), filter 0.25s;
+  filter: drop-shadow(0 5px 8px rgba(32, 16, 4, 0.45));
+}
+
+.wax-seal__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wax-seal__icon {
+  position: relative;
+  z-index: 1;
+  color: rgba(252, 236, 210, 0.95);
+  display: grid;
+  place-items: center;
+}
+
+.edu-map-stop.is-reached .wax-seal {
+  filter:
+    drop-shadow(0 0 8px rgba(217, 72, 22, 0.36))
+    drop-shadow(0 5px 9px rgba(32, 16, 4, 0.5));
+}
+
+.edu-map-stop.is-active .wax-seal,
+.edu-map-pin:hover .wax-seal {
+  transform: scale(1.16);
+}
+
+/* --------------------------------- bare cartographic titles (outside box) */
+
+.edu-map-label {
+  position: absolute;
+  left: 50%;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  width: max-content;
+  max-width: clamp(160px, 16vw, 220px);
+  font-family: "Old Standard TT", "Shippori Mincho", Georgia, serif;
+  font-size: clamp(0.88rem, 1.12vw, 1.04rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #fffaf0;
+  text-shadow:
+    0 1px 2px rgba(20, 11, 4, 0.96),
+    0 0 8px rgba(32, 16, 5, 0.92),
+    0 0 16px rgba(32, 16, 5, 0.72);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.edu-map-label:hover,
+.edu-map-stop.is-expanded .edu-map-label {
+  color: #ffd8a8;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.edu-map-stop--above-left .edu-map-label,
+.edu-map-stop--above .edu-map-label {
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+
+.edu-map-stop--below .edu-map-label,
+.edu-map-stop--below-end .edu-map-label {
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+
+/* -------------------------------------------- aged vellum field-note cards */
+
+.edu-map-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: clamp(224px, 20.5vw, 264px);
+  padding: 16px 16px 14px;
+  border-radius: 3px;
+  border: 1px solid #6b4c2e;
+  background:
+    radial-gradient(ellipse 90% 85% at 15% 12%, rgba(255, 250, 236, 0.9), transparent 60%),
+    linear-gradient(160deg, #f8edd6 0%, #eddbba 58%, #e1c79a 100%);
+  box-shadow:
+    0 16px 32px -14px rgba(34, 19, 5, 0.7),
+    0 0 0 1px rgba(185, 56, 18, 0.24),
+    inset 0 0 18px rgba(108, 72, 34, 0.14);
+  color: #24170b;
+  z-index: 9;
+  animation: edu-card-pop 0.26s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+
+@keyframes edu-card-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.edu-map-card__close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b4c2e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.edu-map-card__close:hover {
+  background: rgba(92, 62, 34, 0.14);
+  color: #1f140a;
+}
+
+/* Fine double-rule antique inner border */
+.edu-map-card::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(98, 66, 36, 0.28);
+  pointer-events: none;
+}
+
+/* Tiny antique brass tack at top center */
+.edu-map-tack {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f3d79e 0%, #a57738 62%, #593b14 100%);
+  box-shadow: 0 2px 3px rgba(32, 16, 4, 0.5);
+  pointer-events: none;
+}
+
+.edu-map-stop--above-left .edu-map-card,
+.edu-map-stop--above .edu-map-card {
+  left: 50%;
+  bottom: calc(100% + 56px);
+  transform: translateX(-50%);
+}
+
+.edu-map-stop--below .edu-map-card,
+.edu-map-stop--below-end .edu-map-card {
+  left: 50%;
+  top: calc(100% + 56px);
+  transform: translateX(-50%);
+}
+
+.edu-map-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding-right: 22px;
+  margin-bottom: 6px;
+}
+
+.edu-map-card__stop {
+  min-width: 0;
+  font: 600 0.58rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c5228;
+}
+
+.edu-map-card__score {
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(92, 62, 34, 0.35);
+  background: rgba(92, 62, 34, 0.08);
+  color: #462e19;
+  font: 700 0.66rem/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+
+.edu-map-card__score.is-current {
+  border-color: #691c07;
+  background: #b93812;
+  color: #faf2e1;
+}
+
+.edu-map-card__field {
+  margin: 0 0 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #7c3f19;
+  line-height: 1.3;
+}
+
+.edu-map-card__school {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #4d3722;
+}
+
+.edu-map-card__cgpa {
+  margin: 7px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(92, 62, 34, 0.38);
+  font: 600 0.67rem/1.3 var(--font-mono);
+  color: #8f2d0d;
+}
+
+/* ----------------------------------------------------------- mobile layout */
+
+.edu-map-mobile {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .edu-map-stage {
+    display: none;
+  }
+
+  .edu-map-mobile {
+    display: grid;
+    gap: 16px;
+    padding: 18px 16px 20px 52px;
+    border-radius: 10px;
+    border: 2px solid #593b1f;
+    background:
+      linear-gradient(rgba(232, 213, 178, 0.86), rgba(232, 213, 178, 0.86)),
+      url('/images/education-map-bg.jpg') center / cover no-repeat;
+    box-shadow: 0 18px 36px -20px rgba(42, 25, 10, 0.5);
+  }
+
+  .edu-map-mobile::before {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 96px;
+    bottom: 28px;
+    width: 3px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #9c3110 0 8px,
+      transparent 8px 15px
+    );
+  }
+
+  .edu-map-mobile__hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: -34px;
+    padding-bottom: 6px;
+    font: 600 0.72rem/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5c3d22;
+  }
+
+  .edu-map-mobile__hero img {
+    width: 48px;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(34, 20, 8, 0.3));
+  }
+
+  .edu-map-mobile__item {
+    position: relative;
+  }
+
+  .edu-map-mobile__node {
+    position: absolute;
+    left: -44px;
+    top: 14px;
+  }
+
+  .edu-map-mobile__body {
+    display: grid;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .edu-map-label--mobile {
+    position: static;
+    transform: none;
+    max-width: none;
+    width: auto;
+    text-align: left;
+    padding: 4px 0;
+    font-size: 1rem;
+  }
+
+  .edu-map-mobile .edu-map-card {
+    position: static;
+    width: 100%;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-map-surface,
+  .edu-map-clouds,
+  .edu-map-needle-spin,
+  .edu-map-birds,
+  .edu-map-flag-cloth,
+  .edu-map-boy-sprite,
+  .edu-map-dust {
+    animation: none !important;
+  }
+}
