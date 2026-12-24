@@ -30,6 +30,24 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const SHARK_PACK: ReadonlyArray<{
+  key: string
+  src: string
+  className: string
+  delay: number
+  duration: number
+  yAmp: number
+  tilt: number
+  baseOpacity: number
+  submerge?: boolean
+}> = [
+  { key: 'lead', src: '/images/sumi-shark-lead.png', className: 'section-page__shark--lead', delay: 0.58, duration: 1.62, yAmp: 7.5, tilt: -3.1, baseOpacity: 1 },
+  { key: 'lower', src: '/images/sumi-shark-flank.png', className: 'section-page__shark--lower', delay: 0.72, duration: 1.66, yAmp: 9, tilt: -3.6, baseOpacity: 1, submerge: true },
+  { key: 'upper', src: '/images/sumi-shark-flank.png', className: 'section-page__shark--upper', delay: 0.84, duration: 1.68, yAmp: 5.5, tilt: -2.3, baseOpacity: 0.9 },
+  { key: 'rear', src: '/images/sumi-shark-lead.png', className: 'section-page__shark--rear', delay: 1.0, duration: 1.72, yAmp: 6, tilt: -2.6, baseOpacity: 0.88 },
+  { key: 'far', src: '/images/sumi-shark-flank.png', className: 'section-page__shark--far', delay: 1.18, duration: 1.76, yAmp: 4, tilt: -1.8, baseOpacity: 0.74 }
+]
+
 export default function SectionPage({ transition, inkOrigin = '50% 50%', sectionId, title, subtitle, showHeading = true, onClosed, children }: Props) {
   const pageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -45,6 +63,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
   const contactRef = useRef<HTMLDivElement>(null)
   const lanternRef = useRef<HTMLSpanElement>(null)
   const reflectionRef = useRef<HTMLDivElement>(null)
+  const sharkRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const timelineRef = useRef<gsap.core.Timeline | null>(null)
   const settleTimerRef = useRef<number | undefined>(undefined)
@@ -110,6 +129,9 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
       if (veil) gsap.set(veil, { display: 'none' })
       if (wipe) gsap.set(wipe, { display: 'none' })
       if (boat) gsap.set(boat, { display: 'none' })
+      sharkRefs.current.forEach(el => {
+        if (el) gsap.set(el, { display: 'none' })
+      })
       if (transition === 'ink' && !inner.contains(document.activeElement)) {
         scroll.focus({ preventScroll: true })
       }
@@ -338,32 +360,34 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         }
         tl.to(veil, { opacity: 1, duration: 0.34, ease: 'power2.out' }, 0)
           .to(label, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.1)
-          .set(inner, { opacity: 1 }, 0.36)
+          .set(inner, { opacity: 1 }, 0.34)
         if (boat) {
           tl.to(
             boat,
-            { x: endX, duration: 1.94, ease: 'none', force3D: true },
-            0.14
+            { x: endX, duration: 2.04, ease: 'none', force3D: true },
+            0.1
           )
         }
-        // Layered oar-stroke surges, bow lift, and settling troughs on the hull.
+        // Boat starts with calm river strokes, then rows frantically as the pack closes in.
         if (hull) {
           tl.to(
             hull,
             {
               keyframes: [
-                { x: 9, y: -7, rotation: -2.6, duration: 0.24, ease: 'power2.out' },
-                { x: -3, y: 4.5, rotation: 1.85, duration: 0.25, ease: 'sine.inOut' },
-                { x: 8, y: -6.5, rotation: -2.35, duration: 0.23, ease: 'power2.out' },
-                { x: -3.5, y: 5.5, rotation: 2.05, duration: 0.26, ease: 'sine.inOut' },
-                { x: 10, y: -7.5, rotation: -2.7, duration: 0.24, ease: 'power2.out' },
-                { x: -2.5, y: 4, rotation: 1.65, duration: 0.24, ease: 'sine.inOut' },
-                { x: 7, y: -5.5, rotation: -2.1, duration: 0.24, ease: 'power2.out' },
-                { x: 0, y: 1.5, rotation: 0.6, duration: 0.24, ease: 'sine.out' }
+                { x: 7, y: -5.5, rotation: -2.2, duration: 0.26, ease: 'power2.out' },
+                { x: -2.5, y: 4, rotation: 1.6, duration: 0.26, ease: 'sine.inOut' },
+                { x: 8, y: -6.5, rotation: -2.5, duration: 0.24, ease: 'power2.out' },
+                { x: -3, y: 4.8, rotation: 1.9, duration: 0.22, ease: 'sine.inOut' },
+                { x: 10.5, y: -8, rotation: -3.1, duration: 0.2, ease: 'power2.out' },
+                { x: -3.5, y: 5.5, rotation: 2.2, duration: 0.19, ease: 'sine.inOut' },
+                { x: 12, y: -9, rotation: -3.5, duration: 0.18, ease: 'power2.out' },
+                { x: -3.8, y: 6.2, rotation: 2.45, duration: 0.17, ease: 'sine.inOut' },
+                { x: 13.5, y: -9.5, rotation: -3.7, duration: 0.16, ease: 'power2.out' },
+                { x: 2, y: -1, rotation: -0.6, duration: 0.16, ease: 'sine.out' }
               ],
               force3D: true
             },
-            0.14
+            0.1
           )
         }
         if (contact) {
@@ -371,17 +395,19 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
             contact,
             {
               keyframes: [
+                { scaleX: 0.94, opacity: 0.64, duration: 0.26, ease: 'power2.out' },
+                { scaleX: 1.07, opacity: 0.96, duration: 0.26, ease: 'sine.inOut' },
                 { scaleX: 0.92, opacity: 0.58, duration: 0.24, ease: 'power2.out' },
-                { scaleX: 1.08, opacity: 1, duration: 0.25, ease: 'sine.inOut' },
-                { scaleX: 0.93, opacity: 0.62, duration: 0.23, ease: 'power2.out' },
-                { scaleX: 1.1, opacity: 1, duration: 0.26, ease: 'sine.inOut' },
-                { scaleX: 0.91, opacity: 0.56, duration: 0.24, ease: 'power2.out' },
-                { scaleX: 1.07, opacity: 0.96, duration: 0.24, ease: 'sine.inOut' },
-                { scaleX: 0.94, opacity: 0.64, duration: 0.24, ease: 'power2.out' },
-                { scaleX: 1.02, opacity: 0.88, duration: 0.24, ease: 'sine.out' }
+                { scaleX: 1.09, opacity: 1, duration: 0.22, ease: 'sine.inOut' },
+                { scaleX: 0.9, opacity: 0.52, duration: 0.2, ease: 'power2.out' },
+                { scaleX: 1.11, opacity: 1, duration: 0.19, ease: 'sine.inOut' },
+                { scaleX: 0.88, opacity: 0.48, duration: 0.18, ease: 'power2.out' },
+                { scaleX: 1.12, opacity: 1, duration: 0.17, ease: 'sine.inOut' },
+                { scaleX: 0.87, opacity: 0.46, duration: 0.16, ease: 'power2.out' },
+                { scaleX: 1.02, opacity: 0.84, duration: 0.16, ease: 'sine.out' }
               ]
             },
-            0.14
+            0.1
           )
         }
         if (lantern) {
@@ -389,17 +415,19 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
             lantern,
             {
               keyframes: [
-                { x: -3.5, y: 1, opacity: 0.96, scale: 1.09, duration: 0.24, ease: 'sine.inOut' },
-                { x: 2.5, y: -1, opacity: 0.72, scale: 0.93, duration: 0.25, ease: 'sine.inOut' },
-                { x: -3, y: 1.2, opacity: 1, scale: 1.12, duration: 0.23, ease: 'sine.inOut' },
-                { x: 3, y: -1, opacity: 0.75, scale: 0.95, duration: 0.26, ease: 'sine.inOut' },
-                { x: -3.5, y: 1, opacity: 0.98, scale: 1.1, duration: 0.24, ease: 'sine.inOut' },
-                { x: 2, y: -0.8, opacity: 0.78, scale: 0.96, duration: 0.24, ease: 'sine.inOut' },
-                { x: -2.5, y: 0.8, opacity: 0.95, scale: 1.06, duration: 0.24, ease: 'sine.inOut' },
-                { x: 0, y: 0, opacity: 0.86, scale: 1, duration: 0.24, ease: 'sine.out' }
+                { x: -3, y: 0.8, opacity: 0.94, scale: 1.06, duration: 0.26, ease: 'sine.inOut' },
+                { x: 2.2, y: -0.8, opacity: 0.74, scale: 0.94, duration: 0.26, ease: 'sine.inOut' },
+                { x: -3.8, y: 1.1, opacity: 1, scale: 1.11, duration: 0.24, ease: 'sine.inOut' },
+                { x: 2.6, y: -1, opacity: 0.72, scale: 0.93, duration: 0.22, ease: 'sine.inOut' },
+                { x: -5, y: 1.4, opacity: 1, scale: 1.16, duration: 0.2, ease: 'sine.inOut' },
+                { x: 2.5, y: -1, opacity: 0.68, scale: 0.91, duration: 0.19, ease: 'sine.inOut' },
+                { x: -6.2, y: 1.6, opacity: 1, scale: 1.18, duration: 0.18, ease: 'sine.inOut' },
+                { x: 2.8, y: -1.1, opacity: 0.66, scale: 0.9, duration: 0.17, ease: 'sine.inOut' },
+                { x: -7, y: 1.8, opacity: 1, scale: 1.2, duration: 0.16, ease: 'sine.inOut' },
+                { x: -1.5, y: 0.4, opacity: 0.9, scale: 1.02, duration: 0.16, ease: 'sine.out' }
               ]
             },
-            0.14
+            0.1
           )
         }
         if (reflection) {
@@ -407,28 +435,92 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
             reflection,
             {
               keyframes: [
-                { x: 5, y: 4, rotation: 1.4, scaleY: 0.9, opacity: 0.44, duration: 0.24, ease: 'power2.out' },
-                { x: -4, y: -2, rotation: -1, scaleY: 1.08, opacity: 0.64, duration: 0.25, ease: 'sine.inOut' },
-                { x: 5, y: 3.5, rotation: 1.2, scaleY: 0.92, opacity: 0.46, duration: 0.23, ease: 'power2.out' },
-                { x: -4, y: -2.5, rotation: -1.1, scaleY: 1.09, opacity: 0.65, duration: 0.26, ease: 'sine.inOut' },
-                { x: 6, y: 4, rotation: 1.5, scaleY: 0.89, opacity: 0.43, duration: 0.24, ease: 'power2.out' },
-                { x: -3, y: -1.5, rotation: -0.9, scaleY: 1.06, opacity: 0.62, duration: 0.24, ease: 'sine.inOut' },
-                { x: 4, y: 3, rotation: 1.1, scaleY: 0.93, opacity: 0.48, duration: 0.24, ease: 'power2.out' },
-                { x: 0, y: 0, rotation: 0, scaleY: 1, opacity: 0.56, duration: 0.24, ease: 'sine.out' }
+                { x: 4, y: 3, rotation: 1.1, scaleY: 0.92, opacity: 0.48, duration: 0.26, ease: 'power2.out' },
+                { x: -3.5, y: -1.8, rotation: -0.9, scaleY: 1.07, opacity: 0.63, duration: 0.26, ease: 'sine.inOut' },
+                { x: 5, y: 3.5, rotation: 1.35, scaleY: 0.9, opacity: 0.45, duration: 0.24, ease: 'power2.out' },
+                { x: -4, y: -2, rotation: -1.1, scaleY: 1.08, opacity: 0.65, duration: 0.22, ease: 'sine.inOut' },
+                { x: 6.5, y: 4.5, rotation: 1.7, scaleY: 0.86, opacity: 0.4, duration: 0.2, ease: 'power2.out' },
+                { x: -4.5, y: -2.5, rotation: -1.25, scaleY: 1.1, opacity: 0.66, duration: 0.19, ease: 'sine.inOut' },
+                { x: 7.5, y: 5, rotation: 1.9, scaleY: 0.84, opacity: 0.38, duration: 0.18, ease: 'power2.out' },
+                { x: -5, y: -2.8, rotation: -1.4, scaleY: 1.12, opacity: 0.68, duration: 0.17, ease: 'sine.inOut' },
+                { x: 8, y: 5.5, rotation: 2.05, scaleY: 0.82, opacity: 0.36, duration: 0.16, ease: 'power2.out' },
+                { x: 1, y: 0.5, rotation: 0.2, scaleY: 1, opacity: 0.54, duration: 0.16, ease: 'sine.out' }
               ]
             },
-            0.14
+            0.1
           )
         }
-        // Peel the mist veil left → right directly behind the sailing boat center.
+        // Peel the mist veil left → right locked to the boat center ahead of the sharks.
         tl.to(
           veil,
-          { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.37, ease: 'none' },
-          0.39
-        ).to(label, { opacity: 0, y: -10, duration: 0.42, ease: 'power2.in' }, 1.12)
-        reveal(1.06)
-        tl.set(veil, { display: 'none' })
-        if (boat) tl.set(boat, { display: 'none' })
+          { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.41, ease: 'none' },
+          0.36
+        ).to(label, { opacity: 0, y: -10, duration: 0.42, ease: 'power2.in' }, 1.08)
+        reveal(1.02)
+        if (veil) tl.set(veil, { display: 'none' }, 1.79)
+        if (boat) tl.set(boat, { display: 'none' }, 2.16)
+
+        // Accelerating pack of 5 sharks sharing the frame with the fleeing boat and closing the gap.
+        SHARK_PACK.forEach((shark, i) => {
+          const el = sharkRefs.current[i]
+          if (!el) return
+          const sw = el.offsetWidth || 240
+          const sharkStart = -sw - 120
+          const sharkEnd = vw + 180
+          const d = shark.duration
+          gsap.set(el, {
+            display: 'block',
+            x: sharkStart,
+            y: 0,
+            rotation: 0,
+            scaleX: 1,
+            scaleY: 1,
+            opacity: shark.baseOpacity,
+            force3D: true
+          })
+          // Predatory power1.in curve closes the gap rapidly behind the boat's stern wake.
+          tl.to(
+            el,
+            { x: sharkEnd, duration: d, ease: 'power1.in', force3D: true },
+            shark.delay
+          )
+          if (shark.submerge) {
+            // Mid-chase stalk dive beneath the surface followed by a violent breaching lunge.
+            tl.to(
+              el,
+              {
+                keyframes: [
+                  { y: -6, rotation: -2.4, scaleX: 1.03, scaleY: 1.04, opacity: shark.baseOpacity, duration: d * 0.2, ease: 'power2.out' },
+                  { y: 34, rotation: 3.8, scaleX: 0.96, scaleY: 0.48, opacity: 0.22, duration: d * 0.22, ease: 'sine.inOut' },
+                  { y: 30, rotation: 2.2, scaleX: 0.98, scaleY: 0.56, opacity: 0.28, duration: d * 0.14, ease: 'none' },
+                  { y: -11, rotation: -4.4, scaleX: 1.06, scaleY: 1.14, opacity: 1, duration: d * 0.18, ease: 'power3.out' },
+                  { y: 4, rotation: 1.4, scaleX: 1.0, scaleY: 0.96, opacity: shark.baseOpacity, duration: d * 0.14, ease: 'sine.inOut' },
+                  { y: -5, rotation: -2.2, scaleX: 1.04, scaleY: 1.06, opacity: shark.baseOpacity, duration: d * 0.12, ease: 'power2.out' }
+                ],
+                force3D: true
+              },
+              shark.delay
+            )
+          } else {
+            // Tail-kick surge lunges with cresting dorsal rise & wave-chop recovery.
+            tl.to(
+              el,
+              {
+                keyframes: [
+                  { y: -shark.yAmp * 0.72, rotation: shark.tilt * 0.72, scaleX: 1.03, scaleY: 1.04, duration: d * 0.18, ease: 'power2.out' },
+                  { y: shark.yAmp * 0.65, rotation: -shark.tilt * 0.55, scaleX: 0.98, scaleY: 0.94, duration: d * 0.18, ease: 'sine.inOut' },
+                  { y: -shark.yAmp * 0.95, rotation: shark.tilt * 0.95, scaleX: 1.045, scaleY: 1.08, duration: d * 0.18, ease: 'power2.out' },
+                  { y: shark.yAmp * 0.55, rotation: -shark.tilt * 0.45, scaleX: 0.985, scaleY: 0.95, duration: d * 0.16, ease: 'sine.inOut' },
+                  { y: -shark.yAmp * 1.15, rotation: shark.tilt * 1.12, scaleX: 1.055, scaleY: 1.12, duration: d * 0.16, ease: 'power3.out' },
+                  { y: -1, rotation: -0.6, scaleX: 1.01, scaleY: 1, duration: d * 0.14, ease: 'sine.out' }
+                ],
+                force3D: true
+              },
+              shark.delay
+            )
+          }
+          tl.set(el, { display: 'none' }, shark.delay + d + 0.02)
+        })
         break
       }
     }
@@ -599,6 +691,9 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         const bw = boat?.offsetWidth || Math.min(440, Math.max(270, vw * 0.34))
         const startX = -bw - 40
         const endX = vw + 120
+        sharkRefs.current.forEach(el => {
+          if (el) gsap.set(el, { display: 'none' })
+        })
         dim(0)
         gsap.set(veil, {
           display: 'block',
@@ -823,6 +918,16 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
 
       {transition === 'boat' && (
         <>
+          {/* Shared ripple filter kept outside boat/shark wrappers so it stays active after the boat hides */}
+          <svg width="0" height="0" className="section-page__boat-defs" focusable="false" aria-hidden="true">
+            <defs>
+              <filter id="sumi-water-ripple" x="-8%" y="-8%" width="116%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.014 0.24" numOctaves="2" seed="7" result="wave" />
+                <feDisplacementMap in="SourceGraphic" in2="wave" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+
           <div ref={veilRef} className="section-page__veil section-page__veil--boat" aria-hidden="true">
             <span ref={labelRef} className="section-page__boat-title">
               {title}
@@ -869,16 +974,6 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
           </div>
 
           <div ref={boatRef} className="section-page__boat" aria-hidden="true">
-            {/* Hidden filter for rippled watercolor reflection */}
-            <svg width="0" height="0" className="section-page__boat-defs" focusable="false">
-              <defs>
-                <filter id="sumi-water-ripple" x="-8%" y="-8%" width="116%" height="120%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.014 0.24" numOctaves="2" seed="7" result="wave" />
-                  <feDisplacementMap in="SourceGraphic" in2="wave" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
-              </defs>
-            </svg>
-
             {/* Long trailing wake & mist behind stern */}
             <div className="section-page__boat-wake-trail" />
 
@@ -956,6 +1051,57 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
             {/* Soft low river mist veil kissing the reflection edge */}
             <div className="section-page__boat-mist" />
           </div>
+
+          {/* Staggered pack of sharks slicing through the water after the boat */}
+          {SHARK_PACK.map((shark, i) => (
+            <div
+              key={shark.key}
+              ref={el => { sharkRefs.current[i] = el }}
+              className={`section-page__shark ${shark.className}`}
+              aria-hidden="true"
+            >
+              <div className="section-page__shark-wake" />
+              <div className="section-page__shark-churn" />
+              <div className="section-page__shark-under" />
+              <div className="section-page__shark-reflection">
+                <img src={shark.src} alt="" draggable={false} decoding="async" />
+              </div>
+              <div className="section-page__shark-body">
+                <img className="section-page__shark-img" src={shark.src} alt="" draggable={false} decoding="async" />
+                <svg className="section-page__shark-spray" viewBox="0 0 140 54" preserveAspectRatio="none">
+                  {/* Dynamic bow-slice splash arc */}
+                  <path
+                    d="M 8 46 C 30 30, 56 16, 86 6 C 72 22, 62 34, 58 46 Z"
+                    fill="#fffaf0"
+                    fillOpacity="0.86"
+                  />
+                  <path
+                    d="M 0 49 Q 48 41, 108 32"
+                    fill="none"
+                    stroke="#fffdf7"
+                    strokeOpacity="0.92"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                  {/* Trailing foam chevron behind dorsal fin */}
+                  <path
+                    d="M -68 48 Q -24 44, 24 40"
+                    fill="none"
+                    stroke="#fffaf0"
+                    strokeOpacity="0.58"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  {/* Airborne droplets flung forward off the fin */}
+                  <circle cx="94" cy="14" r="2.4" fill="#fffdf7" fillOpacity="0.9" />
+                  <circle cx="104" cy="24" r="1.8" fill="#fffdf7" fillOpacity="0.78" />
+                  <circle cx="78" cy="8" r="1.6" fill="#fffdf7" fillOpacity="0.82" />
+                  <circle cx="116" cy="30" r="1.3" fill="#fffdf7" fillOpacity="0.65" />
+                  <circle cx="66" cy="18" r="2" fill="#fffaf0" fillOpacity="0.7" />
+                </svg>
+              </div>
+            </div>
+          ))}
         </>
       )}
     </div>

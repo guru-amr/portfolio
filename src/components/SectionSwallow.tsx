@@ -31,7 +31,7 @@ const SECTION_PERCHES: Record<string, PerchConfig> = {
     scale: 0.96,
   },
   education: {
-    selector: '.education .timeline-card',
+    selector: '.education .edu-map-card--dest, .education .edu-map-stop--below-end .edu-map-pin',
     xRatio: 0.72,
     yOffset: 0,
     from: 'left',
@@ -225,8 +225,8 @@ export default function SectionSwallow({ sectionId, scrollRef }: Props) {
 
       if (phase === 'waiting') {
         bird.style.opacity = '0'
-        // Wait for SectionPage boat transition (~2.08 s) before gliding in.
-        if (phaseTime >= 2.12) startApproach(pt)
+        // Wait for SectionPage boat + shark chase reveal (~2.35 s) before gliding in.
+        if (phaseTime >= 2.4) startApproach(pt)
       } else if (phase === 'approaching') {
         const duration = 1.95
         const rawT = clamp(phaseTime / duration, 0, 1)

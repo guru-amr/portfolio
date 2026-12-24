@@ -80,8 +80,17 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
   }, [aboutStageRef])
 
   useEffect(() => {
-    const img = new Image()
-    img.src = '/images/sumi-boat.png'
+    for (const src of [
+      '/images/sumi-boat.png',
+      '/images/sumi-shark-lead.png',
+      '/images/sumi-shark-flank.png',
+      '/images/education-map-bg.jpg',
+      '/images/trekking-boy-walk.png',
+      '/images/trekking-boy.png',
+    ]) {
+      const img = new Image()
+      img.src = src
+    }
   }, [])
 
   const handleCardUpdate = useCallback((index: number, state: BounceCardState) => {
