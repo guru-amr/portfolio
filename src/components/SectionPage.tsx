@@ -336,13 +336,16 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         const bw = boat?.offsetWidth || Math.min(440, Math.max(270, vw * 0.34))
         const startX = -bw - 40
         const endX = vw + 120
-        gsap.set(inner, { opacity: 0 })
+        // Keep the real section content fully visible underneath so peeling the veil never exposes a blank white page.
+        gsap.set(inner, { opacity: 1 })
+        gsap.set(scroll, { y: 0, opacity: 1 })
+        if (bar) gsap.set(bar, { y: 0, opacity: 1 })
         gsap.set(veil, {
           display: 'block',
-          opacity: 0,
+          opacity: 1,
           clipPath: 'inset(0% 0% 0% 0%)'
         })
-        gsap.set(label, { y: 18, opacity: 0 })
+        gsap.set(label, { y: 14, opacity: 0 })
         if (boat) {
           gsap.set(boat, {
             display: 'block',
@@ -358,9 +361,10 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
         if (contact) {
           gsap.set(contact, { scaleX: 1, opacity: 0.9 })
         }
-        tl.to(veil, { opacity: 1, duration: 0.34, ease: 'power2.out' }, 0)
-          .to(label, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.1)
-          .set(inner, { opacity: 1 }, 0.34)
+        if (lantern) {
+          gsap.set(lantern, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 0.85 })
+        }
+        tl.to(label, { y: 0, opacity: 1, duration: 0.32, ease: 'power3.out' }, 0.06)
         if (boat) {
           tl.to(
             boat,
@@ -456,7 +460,6 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
           { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.41, ease: 'none' },
           0.36
         ).to(label, { opacity: 0, y: -10, duration: 0.42, ease: 'power2.in' }, 1.08)
-        reveal(1.02)
         if (veil) tl.set(veil, { display: 'none' }, 1.79)
         if (boat) tl.set(boat, { display: 'none' }, 2.16)
 
@@ -746,6 +749,7 @@ export default function SectionPage({ transition, inkOrigin = '50% 50%', section
           )
         }
         if (lantern) {
+          gsap.set(lantern, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 0.85 })
           tl.to(
             lantern,
             {
