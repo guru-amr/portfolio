@@ -87,6 +87,9 @@ export default function PortfolioCarousel({ aboutStageRef, onAboutCardUpdate }: 
       '/images/education-map-bg.jpg',
       '/images/trekking-boy-walk.png',
       '/images/trekking-boy.png',
+      '/images/exp-scroll-top.png',
+      '/images/exp-scroll-mid.png',
+      '/images/exp-scroll-bottom.png',
     ]) {
       const img = new Image()
       img.src = src

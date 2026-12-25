@@ -23,12 +23,12 @@ const SECTION_PERCHES: Record<string, PerchConfig> = {
     scale: 1.08,
   },
   projects: {
-    selector: '.projects-chroma .chroma-card',
-    xRatio: 0.76,
+    selector: '.projects-book',
+    xRatio: 0.78,
     yOffset: 0,
     from: 'right',
     darkBg: true,
-    scale: 0.96,
+    scale: 1.02,
   },
   education: {
     selector: '.education .edu-map-card--dest, .education .edu-map-stop--below-end .edu-map-pin',

@@ -1,0 +1,291 @@
+/* Realistic hand-painted vintage parchment scroll for Experience */
+
+.exp-scroll-page {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 3.6vw, 46px) clamp(12px, 3.6vw, 40px) clamp(28px, 4vw, 48px);
+  background: #f1e4cc;
+  color: #2c1b0c;
+  overflow-x: clip;
+}
+
+.exp-scroll-desk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(250, 241, 224, 0.56) 0%,
+      rgba(244, 232, 208, 0.36) 52%,
+      rgba(235, 220, 192, 0.48) 100%
+    ),
+    url('/images/sumi-valley-bg.jpg') center bottom / cover no-repeat,
+    #f1e4cc;
+}
+
+.exp-scroll-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.exp-scroll {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  filter: drop-shadow(0 24px 36px rgba(48, 28, 12, 0.34));
+}
+
+/* ------------------------------------------- real painted roller images */
+
+.exp-scroll__roller-img {
+  position: relative;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.exp-scroll__roller-img--top {
+  margin-bottom: -2px;
+  transform: scaleY(0.82);
+  transform-origin: bottom center;
+}
+
+.exp-scroll__roller-img--bottom {
+  margin-top: -2px;
+  transform: scaleY(0.82);
+  transform-origin: top center;
+}
+
+/* ------------------------------------------- unrolling painted parchment */
+
+.exp-scroll__body-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 1.3s cubic-bezier(0.28, 0.82, 0.22, 1);
+  will-change: grid-template-rows;
+}
+
+.exp-scroll.is-open .exp-scroll__body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.exp-scroll__body-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.exp-scroll__paper {
+  position: relative;
+  width: 100%;
+  /* Keep ink cleanly inside both torn side edges while letting knobs protrude naturally */
+  padding: clamp(32px, 5vw, 56px) clamp(20%, 22.5%, 23%);
+  background: url('/images/exp-scroll-mid.png') center top / 100% 100% no-repeat;
+}
+
+/* ------------------------------------------- vintage ink content reveal */
+
+.exp-scroll__content {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease 0.5s, transform 0.65s cubic-bezier(0.22, 0.85, 0.25, 1) 0.5s;
+}
+
+.exp-scroll.is-open .exp-scroll__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exp-scroll:not(.is-open) .exp-scroll__content {
+  transition-delay: 0s;
+  transition-duration: 0.22s;
+}
+
+.exp-scroll__header {
+  text-align: center;
+  margin-bottom: clamp(18px, 2.6vw, 28px);
+}
+
+.exp-scroll__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 0.64rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c441c;
+  margin-bottom: 6px;
+}
+
+.exp-scroll__title {
+  margin: 0;
+  font-family: "Old Standard TT", "Shippori Mincho", Georgia, serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: #241408;
+}
+
+.exp-scroll__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 0;
+  width: 72%;
+  color: #8c3a14;
+}
+
+.exp-scroll__ornament span {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(102, 52, 18, 0.62), transparent);
+}
+
+.exp-scroll__ornament em {
+  font-style: normal;
+  font-size: 0.78rem;
+}
+
+.exp-scroll__entries {
+  display: grid;
+  gap: 20px;
+}
+
+.exp-scroll__entry + .exp-scroll__entry {
+  padding-top: 20px;
+  border-top: 1px dashed rgba(94, 52, 18, 0.42);
+}
+
+.exp-scroll__entry-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.exp-scroll__company {
+  margin: 0 0 3px;
+  font: 600 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7c421a;
+}
+
+.exp-scroll__role {
+  margin: 0;
+  font-family: "Shippori Mincho", "Old Standard TT", Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #1f1106;
+}
+
+.exp-scroll__period {
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(138, 44, 16, 0.55);
+  background: rgba(164, 48, 16, 0.12);
+  color: #7c240c;
+  font: 700 0.66rem/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.exp-scroll__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.exp-scroll__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: clamp(0.86rem, 1.1vw, 0.96rem);
+  line-height: 1.65;
+  color: #36200d;
+}
+
+.exp-scroll__list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  top: 0.16em;
+  font-size: 0.62rem;
+  color: #a63410;
+}
+
+.exp-scroll__seal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 26px auto 0;
+  border-radius: 50%;
+  border: 1.5px solid #6b1b07;
+  background: radial-gradient(circle at 35% 30%, #e05626 0%, #a92e0d 58%, #681a06 100%);
+  color: rgba(255, 232, 200, 0.92);
+  font-size: 0.85rem;
+  box-shadow: 0 5px 10px -2px rgba(42, 16, 4, 0.48);
+}
+
+/* ------------------------------------------- roll / unroll button */
+
+.exp-scroll-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 25, 23, 0.25);
+  background: rgba(250, 244, 232, 0.9);
+  color: #1c1917;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(42, 26, 12, 0.42);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.exp-scroll-toggle:hover {
+  background: #1c1917;
+  border-color: #1c1917;
+  color: #faf4e8;
+}
+
+@media (max-width: 560px) {
+  .exp-scroll__paper {
+    padding: 24px 20%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-scroll__body-wrap,
+  .exp-scroll__content {
+    transition: none !important;
+  }
+}
