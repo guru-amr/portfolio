@@ -112,6 +112,11 @@
   outline: none;
 }
 
+.section-page__scroll:has(> .about) {
+  padding-bottom: 0;
+  scrollbar-gutter: auto;
+}
+
 .section-page__scroll:has(> .achievements-page) {
   padding-bottom: 0;
   scrollbar-gutter: auto;

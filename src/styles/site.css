@@ -86,7 +86,8 @@ p {line-height:1.72}
 .section-heading .eyebrow {margin-bottom:13px}
 .section-heading p:not(.eyebrow) {margin-top:14px;color:var(--muted);max-width:650px}
 .about {display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(30px,7vw,105px);align-items:center}
-.section.about,.section.skills,.section.education {padding-block-start:clamp(20px,3vw,40px)}
+.section.about {min-height:100%;align-content:center;padding-block:40px}
+.section.skills,.section.education {padding-block-start:clamp(20px,3vw,40px)}
 .portrait {border-radius:16px;aspect-ratio:4/4.6;overflow:hidden;border:1px solid var(--border);position:relative;background:var(--surface)}
 .portrait > .refine-frame {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .portrait img {width:100%;height:100%;object-fit:cover;object-position:35% 41%}
