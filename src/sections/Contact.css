@@ -245,11 +245,17 @@
   outline-offset: 4px;
 }
 
-/* Social links on the left side of the Send message button */
+/* Contact links */
 .cp-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: clamp(12px, 1.8vw, 18px);
+}
+
+.cp-phone {
+  flex-basis: 100%;
+  justify-content: inherit;
 }
 
 .cp-links a {

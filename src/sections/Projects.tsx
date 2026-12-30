@@ -2,13 +2,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   BookX,
   ChevronLeft,
   ChevronRight,
   Code2,
   Cpu,
   Layers,
+  Wallet,
   Workflow,
   X,
 } from 'lucide-react'
@@ -24,7 +24,7 @@ const ACCENTS: Record<string, string> = {
   arcade: '#a84708',
   'api-change-radar': '#285469',
   'ai-skill-matcher': '#663650',
-  'ondc-vendor-platform': '#8a2f24',
+  'ai-expense-tracker': '#8a2f24',
   'smart-resource-allocation': '#2e5a50',
 }
 
@@ -32,7 +32,7 @@ const ICONS: Record<string, typeof Code2> = {
   arcade: Layers,
   'api-change-radar': Workflow,
   'ai-skill-matcher': Cpu,
-  'ondc-vendor-platform': BookOpen,
+  'ai-expense-tracker': Wallet,
   'smart-resource-allocation': Code2,
 }
 

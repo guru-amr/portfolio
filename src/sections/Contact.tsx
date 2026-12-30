@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft, ArrowUpRight, Github, Linkedin, Send } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Github, Linkedin, Phone, Send } from 'lucide-react'
 import { profile } from '../data/profile'
 import './Contact.css'
 
@@ -110,7 +110,13 @@ export default function Contact() {
           </div>
 
           <div className="cp-actions">
-            <nav className="cp-links" aria-label="Social links">
+            <nav className="cp-links" aria-label="Contact links">
+              <a className="cp-phone" href={'tel:' + profile.phone.replace(/\s/g, '')}>
+                <span className="cp-social-icon cp-social-icon--round" aria-hidden="true">
+                  <Phone size={14} strokeWidth={2.1} />
+                </span>
+                <span>{profile.phone}</span>
+              </a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer">
                 <span className="cp-social-icon cp-social-icon--round" aria-hidden="true">
                   <Github size={15} strokeWidth={2.1} />
